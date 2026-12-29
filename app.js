@@ -1,3 +1,4 @@
+import { classroom } from "./davi-embed.js";
 import {
   AXES, SLOTS, SHAPES, POSE_NAMES, DEFAULT_ANGLES,
   parseLocalIntent, normalizeIntent, normalizeShape, shapeLabel, findSource,
@@ -886,3 +887,5 @@ function boot(){
   $("visionMode").textContent="수동 확인 · AI 아님";
 }
 boot();
+
+classroom();
