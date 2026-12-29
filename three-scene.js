@@ -14,7 +14,8 @@ import { WORLD_WAYPOINTS } from "./simulator-motion.js";
 import {
  CAMERA_DEFAULT,CAMERA_TARGET,CAMERA_STAND,CAMERA_ASPECT,WORK_SURFACE,SLOT_CENTERS,SLOT_SIZE_MM,
  BIN_CENTER,BIN_SIZE_MM,normalizeCameraConfig,cameraPosition,cameraLensPosition,
- footprintCorners,fingerHalfGap,binItemOffset,ITEM_ORIGIN_BELOW_TIP_MM
+ footprintCorners,fingerHalfGap,binItemOffset,ITEM_ORIGIN_BELOW_TIP_MM,
+ ITEM_RADIUS_MM,PAD_THICKNESS_MM,FINGER_THICKNESS_MM
 } from "./camera-layout.js";
 
 const COLORS={orange:0xe75d2a,orangeDark:0xb83c1a,ink:0x233e50,
@@ -37,7 +38,7 @@ function block(parent,w,h,d,color,x,y,z){
   m.position.set(x,y,z);return m;
 }
 function disk(parent,radius,height,color,x,y,z){
-  const m=mesh(new THREE.CylinderGeometry(radius,radius,height,38),material(color),parent);
+  const m=mesh(new THREE.CylinderGeometry(radius,radius,height,48),material(color),parent);
   m.position.set(x,y,z);return m;
 }
 function link(parent,radius,color){
@@ -65,16 +66,16 @@ function textSprite(parent,text,color="#274859",scale=1){
 }
 function markerGeometry(shape) {
   const g=new THREE.Group();
-  const dark=material(COLORS.ink),steel=material(0xe2e9ed,0.14);
-  disk(g,18,19,COLORS.white,0,10,0);
+  const dark=material(COLORS.ink);
+  disk(g,ITEM_RADIUS_MM,19,0xc7dce4,0,9.5,0);
   if(shape==="circle"){
-    const tor=mesh(new THREE.TorusGeometry(10,3.8,8,30),dark,g);
-    tor.rotation.x=-Math.PI/2;tor.position.set(0,21,0);
+    const tor=mesh(new THREE.RingGeometry(7,13,48),dark,g);
+    tor.rotation.x=-Math.PI/2;tor.position.set(0,19.2,0);
   }else if(shape==="triangle"){
     const s=new THREE.Shape();
     s.moveTo(0,12);s.lineTo(-12,-9);s.lineTo(12,-9);s.closePath();
     const top=mesh(new THREE.ShapeGeometry(s),dark,g);
-    top.rotation.x=-Math.PI/2;top.position.y=20;
+    top.rotation.x=-Math.PI/2;top.position.y=19.2;
   }else if(shape==="star"){
     const star=new THREE.Shape();
     for(let i=0;i<10;i++){
@@ -85,10 +86,10 @@ function markerGeometry(shape) {
     }
     star.closePath();
     const top=mesh(new THREE.ShapeGeometry(star),dark,g);
-    top.rotation.x=-Math.PI/2;top.position.y=21;
+    top.rotation.x=-Math.PI/2;top.position.y=19.2;
   }else if(shape==="cross"){
-    block(g,6,2,25,COLORS.ink,0,21,0);
-    block(g,25,2,6,COLORS.ink,0,21,0);
+    block(g,6,2,25,COLORS.ink,0,20,0);
+    block(g,25,2,6,COLORS.ink,0,20,0);
   }
   return g;
 }
@@ -148,24 +149,28 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
 
   const scene=new THREE.Scene();
   scene.background=new THREE.Color(0xeaf3f6);
-  scene.fog=new THREE.Fog(0xeaf3f6,820,1350);
+  scene.fog=new THREE.Fog(0xeaf3f6,1400,2200);
   const camera=new THREE.PerspectiveCamera(42,1,1,2200);
-  const defaultCamera=new THREE.Vector3(740,745,755),focus=new THREE.Vector3(205,218,20);
+  const defaultCamera=new THREE.Vector3(740,745,755),focus=new THREE.Vector3(205,145,20);
   camera.position.copy(defaultCamera);camera.lookAt(focus);
   const controls=new OrbitControls(camera,renderer.domElement);
   controls.target.copy(focus);controls.enableDamping=true;controls.dampingFactor=0.07;
   // Middle button drag rotates instead of invoking OrbitControls' usual dolly.
   // Wheel scroll (without clicking) continues to zoom.
   controls.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.ROTATE,RIGHT:THREE.MOUSE.PAN};
-  const cancelMiddleAutoscroll=e=>{if(e.button===1)e.preventDefault();};
+  const cancelMiddleAutoscroll=e=>{
+    if(e.button!==1)return;
+    e.preventDefault();
+    if(e.type==="pointerdown")leaveMountedView();
+  };
   renderer.domElement.addEventListener("pointerdown",cancelMiddleAutoscroll,{capture:true});
   renderer.domElement.addEventListener("mousedown",cancelMiddleAutoscroll,{capture:true});
   renderer.domElement.addEventListener("auxclick",cancelMiddleAutoscroll);
   controls.minDistance=230;controls.maxDistance=1500;
   controls.maxPolarAngle=Math.PI/2-0.04;
   controls.update();
-  scene.add(new THREE.HemisphereLight(0xffffff,0x8ca7b4,2.35));
-  const key=new THREE.DirectionalLight(0xffffff,3.0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8ca7b4,1.70));
+  const key=new THREE.DirectionalLight(0xffffff,1.85);
   key.position.set(125,540,230);key.castShadow=true;
   key.shadow.mapSize.set(1024,1024);
   key.shadow.camera.left=-560;key.shadow.camera.right=560;
@@ -198,6 +203,7 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
     // Labels on the pad edge do not obscure the symbols in overhead images.
     label.position.set(p.x-27,17,p.z);
     const objectHolder=new THREE.Group();objectHolder.position.set(p.x,9,p.z);
+    objectHolder.rotation.y=-Math.atan2(p.z,p.x);
     scene.add(objectHolder);slotObjects[slot]=objectHolder;
   }
   const binPosition=BIN_CENTER;
@@ -206,13 +212,13 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
   scene.add(binGroup);
   const bx=BIN_SIZE_MM.widthX,bz=BIN_SIZE_MM.depthZ,wall=BIN_SIZE_MM.wall;
   block(binGroup,bx-2,8,bz,COLORS.ink,0,8,0);
-  block(binGroup,bx,54,wall,COLORS.navy,0,31,-(bz-wall)/2);
-  block(binGroup,bx,54,wall,COLORS.navy,0,31,(bz-wall)/2);
-  block(binGroup,wall,54,bz,COLORS.navy,-(bx-wall)/2,31,0);
-  block(binGroup,wall,54,bz,COLORS.navy,(bx-wall)/2,31,0);
+  block(binGroup,bx,20,wall,COLORS.navy,0,14,-(bz-wall)/2);
+  block(binGroup,bx,20,wall,COLORS.navy,0,14,(bz-wall)/2);
+  block(binGroup,wall,20,bz,COLORS.navy,-(bx-wall)/2,14,0);
+  block(binGroup,wall,20,bz,COLORS.navy,(bx-wall)/2,14,0);
   // Keep the bin label outside the container so it never hides its contents.
   const binTitle=textSprite(scene,"보관함","#163f59",0.65);
-  binTitle.position.set(binPosition.x,16,binPosition.z+69);
+  binTitle.position.set(binPosition.x,22,binPosition.z+86);
   const binItemsGroup=new THREE.Group();binItemsGroup.position.set(binPosition.x,12,binPosition.z);
   scene.add(binItemsGroup);
 
@@ -279,9 +285,17 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
     if(isMountedCameraView)viewFromMountedCamera();
     return {position:pos,footprint:mountedConfig.showFootprint?corners:null};
   }
+  function leaveMountedView(){
+    if(!isMountedCameraView)return;
+    isMountedCameraView=false;
+    cameraRig.visible=footprintLines.visible=controls.enabled=true;
+    camera.up.copy(up);camera.fov=42;
+    controls.reset();
+    resize();
+  }
   function viewFromMountedCamera(){
+    if(!isMountedCameraView)controls.saveState();
     isMountedCameraView=true;
-    const pos=cameraPosition(mountedConfig);
     controls.enabled=false;
     cameraRig.visible=false;
     footprintLines.visible=false;
@@ -311,12 +325,15 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
   const toolJoint=disk(scene,11,11,COLORS.ink,0,92,0);
   toolJoint.rotation.x=Math.PI/2;
   const tipGroup=new THREE.Group();scene.add(tipGroup);
-  const palm=block(tipGroup,29,15,24,COLORS.orange,0,5,0);
-  const leftFinger=block(tipGroup,10,26,9,COLORS.orangeDark,0,-10,-15);
-  const rightFinger=block(tipGroup,10,26,9,COLORS.orangeDark,0,-10,15);
-  // Rubber-look pads grip the common circular carrier, regardless of its symbol.
-  block(leftFinger,9,14,2,COLORS.ink,0,-3,4);
-  block(rightFinger,9,14,2,COLORS.ink,0,-3,-4);
+  block(tipGroup,29,15,24,COLORS.orange,0,5,0);
+  block(tipGroup,12,6,74,COLORS.ink,0,5,0);
+  function jaw(sign){
+    const finger=block(tipGroup,10,26,FINGER_THICKNESS_MM,COLORS.orangeDark,0,-10,0);
+    block(finger,9,14,PAD_THICKNESS_MM,COLORS.ink,0,-5,
+      -sign*(FINGER_THICKNESS_MM+PAD_THICKNESS_MM)/2);
+    return finger;
+  }
+  const leftFinger=jaw(-1),rightFinger=jaw(1);
   // The carried object's center is attached in the GRIPPER LOCAL FRAME:
   // it can no longer drift sideways when the base yaw changes.
   const carried=new THREE.Group();
@@ -326,8 +343,14 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
   let currentObservation={},inventory=[],hiddenBinIndex=null,carriedShape=null;
   let hiddenSlot=null,previewSlot=null,previewBin=null;
 
-  function setGroupSymbol(holder,shape){
+  function clearMarkers(holder){
+    holder.traverse(node=>{node.geometry?.dispose();node.material?.dispose();});
     holder.clear();
+  }
+  function setGroupSymbol(holder,shape){
+    if(holder.userData.shape===shape)return;
+    holder.userData.shape=shape;
+    clearMarkers(holder);
     if(shape)holder.add(markerGeometry(shape));
   }
   function refreshObjects(){
@@ -336,20 +359,17 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
         previewSlot?.slot===slot?previewSlot.shape:
         hiddenSlot===slot?null:currentObservation[slot]||null);
     }
-    binItemsGroup.clear();
-    inventory.forEach((item,i)=>{
-      if(i===hiddenBinIndex||!item?.shape)return;
-      const ob=markerGeometry(item.shape);
-      const offset=binItemOffset(i);
+    clearMarkers(binItemsGroup);
+    function addItem(shape,index){
+      const ob=markerGeometry(shape),offset=binItemOffset(index);
       ob.position.set(offset.x,offset.y,offset.z);
-      ob.scale.setScalar(0.7);binItemsGroup.add(ob);
-    });
-    if(previewBin?.shape){
-      const obj=markerGeometry(previewBin.shape),offset=binItemOffset(previewBin.index);
-      obj.position.set(offset.x,offset.y,offset.z);
-      obj.scale.setScalar(0.88);
-      binItemsGroup.add(obj);
+      ob.rotation.y=-Math.atan2(binPosition.z+offset.z,binPosition.x+offset.x);
+      binItemsGroup.add(ob);
     }
+    inventory.forEach((item,i)=>{
+      if(i!==hiddenBinIndex&&item?.shape)addItem(item.shape,item.binIndex??i);
+    });
+    if(previewBin?.shape)addItem(previewBin.shape,previewBin.index);
     setGroupSymbol(carried,carriedShape);
   }
   function updateArm(){
@@ -407,8 +427,8 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
   function frame(){
     if(disposed)return;
     raf=requestAnimationFrame(frame);
-    if(!host.hidden){
-      controls.update();
+    if(host.getClientRects().length){
+      if(!isMountedCameraView)controls.update();
       if(isMountedCameraView){
         // Match the optical footprint, even when the responsive panel is not 16:9.
         const width=Math.min(viewportWidth,Math.floor(viewportHeight*CAMERA_ASPECT));
@@ -436,7 +456,7 @@ export function create3DScene(host,{onWarning=()=>{}}={}){
   resize();update({angles:currentAngles,observations:{A:"circle",B:"triangle",C:"cross"},transferred:[]});
   frame();
   return {
-    update,resetCamera,resize,updateCameraMount,viewFromMountedCamera,
+    update,resetCamera,resize,updateCameraMount,viewFromMountedCamera,leaveMountedView,
     dispose(){
       disposed=true;cancelAnimationFrame(raf);observer.disconnect();controls.dispose();
       renderer.domElement.removeEventListener("pointerdown",cancelMiddleAutoscroll,true);

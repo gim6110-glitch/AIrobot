@@ -41,7 +41,7 @@
       </div>
       <div id="scene3dPanel" class="scene3d-panel">
         <div id="scene3d" class="scene3d-host" aria-label="회전 및 확대가 가능한 3차원 로봇팔 시뮬레이션"></div>
-        <div class="scene3d-hint"><strong>3D 참고 형상</strong> · 왼쪽/가운데 휠 버튼 누른 채 드래그: 회전 · 휠 굴리기: 확대/축소 · 오른쪽 드래그: 이동 · 카메라 거치대 표시</div>
+        <div class="scene3d-hint"><strong>3D 참고 형상</strong> · 휠 버튼 또는 왼쪽 버튼 드래그로 회전 · 휠로 확대/축소 · 오른쪽 드래그로 이동</div>
         <div id="scene3dStatus" class="scene3d-status">3D 로봇팔 장면을 불러오는 중…</div>
       </div>
       <div class="scene-wrap" id="scene2dPanel" hidden>
@@ -69,8 +69,8 @@
            <g id="objectC"><circle cx="0" cy="0" r="25" fill="#e1e7ea" stroke="#8199a6" stroke-width="3"/><path d="M-5 -16 H5 V-5 H17 V5 H5 V16 H-5 V5 H-17 V-5 H-5Z" fill="#14384f"/></g>
            <text x="0" y="82" text-anchor="middle">C</text>
           </g>
-          <rect x="607" y="139" width="148" height="111" rx="14" fill="#1b435e" filter="url(#shadow)"/>
-          <path d="M620 150H742V230H620Z" fill="#2c536d" stroke="#7692a4" stroke-width="3"/>
+          <rect x="591" y="139" width="180" height="111" rx="14" fill="#1b435e" filter="url(#shadow)"/>
+          <path d="M596 150H766V230H596Z" fill="#2c536d" stroke="#7692a4" stroke-width="3"/>
           <text x="681" y="272" class="binlabel" text-anchor="middle">보관함</text>
           <g id="binItems"></g>
           <g id="robot">
@@ -84,7 +84,7 @@
               <path id="arm2" d="" stroke="#ea5b25" stroke-width="20" fill="none" stroke-linecap="round"/>
               <path id="armBrace" d="" stroke="#8f2f1b" stroke-width="6" fill="none"/>
               <circle id="armJoint" cx="300" cy="180" r="17" fill="#1c2d3c" stroke="#ee6332" stroke-width="5"/>
-              <g id="gripper"><rect x="-22" y="-10" width="44" height="20" rx="7" fill="#db4b24"/><path id="finger1" d="M-21 0 L-21 22 L-9 22" stroke="#db4b24" stroke-width="8" fill="none" stroke-linecap="round"/><path id="finger2" d="M21 0 L21 22 L9 22" stroke="#db4b24" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+              <g id="gripper"><rect x="-34" y="-10" width="68" height="16" rx="7" fill="#db4b24"/><path id="finger1" d="M-21 0 L-21 22 L-9 22" stroke="#db4b24" stroke-width="8" fill="none" stroke-linecap="round"/><path id="finger2" d="M21 0 L21 22 L9 22" stroke="#db4b24" stroke-width="8" fill="none" stroke-linecap="round"/></g>
             </g>
           </g>
           <rect x="22" y="17" width="275" height="42" rx="10" fill="#fff" opacity=".96"/>
@@ -95,20 +95,21 @@
       </div>
       <details class="camera-mount-settings" id="cameraMountPanel">
         <summary>촬영용 카메라 설치 위치 설정 <span>실물 거치대 참고 · 3D 미리보기</span></summary>
-        <p class="hint">촬영 작업판은 앞뒤(X) 24cm × 좌우(Z) 42.8cm입니다. 새 권장 시작 위치: 로봇 베이스 기준 X +26cm, Z +3cm, 카메라 몸체 높이 34cm. 렌즈를 판에 수직으로 향하게 하고, 거치대는 작업대 가장자리에 별도로 고정하세요. 실제 웹캠의 화각과 높이는 촬영 영상을 보고 보정해야 합니다.</p>
+        <p class="hint">작업대 A칸 쪽 가장자리에 독립 거치대를 고정하세요. 로봇 베이스 중심에서 정면으로 26cm, C칸 쪽으로 3cm 지점이 작업판 중앙입니다. 그 위에 렌즈를 작업대 바닥 기준 32cm 높이로 두고 수직 아래로 향하게 하세요. 카메라 몸체 중심은 렌즈보다 2cm 위로 가정합니다.</p>
         <div class="camera-mount-grid">
-          <label>작업대에서 카메라 높이 <output id="cameraHeightOut">34 cm</output><input id="cameraHeight" type="range" min="27" max="65" step="1" value="34"/></label>
+          <label>카메라 몸체 중심 높이 <output id="cameraHeightOut">34 cm</output><input id="cameraHeight" type="range" min="27" max="65" step="1" value="34"/></label>
           <label>정면 방향 X 오프셋 <output id="cameraOffsetXOut">+0.0 cm</output><input id="cameraOffsetX" type="range" min="-15" max="15" step="0.5" value="0"/></label>
-          <label>좌우 방향 Z 오프셋 <output id="cameraOffsetZOut">+0.0 cm</output><input id="cameraOffsetZ" type="range" min="-15" max="15" step="0.5" value="0"/></label>
+          <label>좌우 Z 오프셋 (+는 C쪽) <output id="cameraOffsetZOut">+0.0 cm</output><input id="cameraOffsetZ" type="range" min="-15" max="15" step="0.5" value="0"/></label>
           <label>카메라 세로 화각(참고) <output id="cameraFovOut">42°</output><input id="cameraFov" type="range" min="35" max="80" step="1" value="42"/></label>
         </div>
         <label class="camera-mount-check"><input id="cameraFootprint" type="checkbox" checked/> 작업대의 예상 촬영 범위 표시</label>
         <div class="manual-row">
           <button id="viewFromMountedCamera" class="btn blue" type="button">설치한 카메라 시점에서 보기</button>
+          <button id="wideCameraMount" class="btn subtle" type="button">A4 보정용 넓은 시야</button>
           <button id="resetCameraMount" class="btn subtle" type="button">권장 위치로 되돌리기</button>
         </div>
         <p id="cameraMountInfo" class="hint" aria-live="polite">권장 시작값: 높이 34cm, 세로 화각 42°, 영상 비율 16:9. 아래 촬영 작업판과 녹색 시야 테두리를 일치시켰습니다.</p>
-        <p class="hint">3D 카메라 시점에는 검은 여백을 적용해 16:9 화면 비율을 유지합니다. 촬영판과 시야가 어긋나면 위 설정을 조정하고 상태 안내를 확인하세요. 화각은 16:9 웹캠을 가정한 예상 범위입니다. 실물에서 거치대 높이·기울기·조명과 로봇팔 가림을 확인하고 웹캠 영상으로 A4 평면 보정을 다시 진행하세요. 물체의 높이·깊이 측정은 지원하지 않습니다.</p>
+        <p class="hint">휠 버튼 드래그로 자유 회전에 돌아갑니다. 기본 시야에는 로봇 베이스가 빠집니다. A4 보정 시에는 베이스와 종이 네 모서리까지 보이도록 넓게 맞추세요. 실제 카메라를 옮기면 다시 보정하세요. 여기서 조정한 값은 3D 미리보기에만 적용됩니다.</p>
       </details>
       <div class="lab-footer">
         <div><strong>작업대 A·B·C · 3D 시뮬레이터</strong><span>3D 모델은 EEZYbotARM Mk2 참고 치수로 구성한 개념 형상이며, 실물 관절 영점·충돌을 검증한 모델은 아닙니다. <span id="binSummary">보관함 비어 있음</span></span></div>

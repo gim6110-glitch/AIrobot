@@ -3,12 +3,19 @@ import { binItemOffset,SLOT_CENTERS,BIN_CENTER,ITEM_ORIGIN_BELOW_TIP_MM } from "
  * Visual-only 2D arm waypoints.
  * Does NOT calculate actual Mk2 inverse kinematics or collision clearance.
  */
+export const ICON_SCALE=0.68;
+export const TIP_OFFSET=26;
+export function binPoint2D(binIndex){
+  // Keep room for the opened SVG fingers on either side of each disc.
+  return {x:681+binItemOffset(binIndex).x*1.44,y:190};
+}
+const firstBin=binPoint2D(0);
 export const SIM_WAYPOINTS = Object.freeze({
  HOME:{x:300,y:183},
  HOVER_A:{x:303,y:247}, PICK_A:{x:303,y:314},
  HOVER_B:{x:456,y:247}, PICK_B:{x:456,y:314},
  HOVER_C:{x:610,y:247}, PICK_C:{x:610,y:314},
- HOVER_BIN:{x:680,y:132}, PLACE_BIN:{x:680,y:207}
+ HOVER_BIN:{x:firstBin.x,y:97}, PLACE_BIN:{x:firstBin.x,y:firstBin.y-TIP_OFFSET}
 });
 /**
  * Tabletop 3D demonstration positions in millimetres relative to the base.
@@ -44,10 +51,11 @@ export function lerpWorld(a,b,t){
 
 export const needsPhysicalVerification = mode => mode !== "sim";
 
-export function targetForStep(label) {
+export function targetForStep(label,{binIndex=0}={}) {
   const key=String(label||"").split(" ")[0];
   const point=SIM_WAYPOINTS[key];
   if (!point) throw new Error("알 수 없는 시뮬레이션 위치입니다: "+key);
+  if(key==="HOVER_BIN"||key==="PLACE_BIN")return {...point,x:binPoint2D(binIndex).x};
   return {...point};
 }
 
