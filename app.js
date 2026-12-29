@@ -4,9 +4,9 @@ import {
   buildPickSequence, buildReturnSequence, resolveBinReturn, validAngles, poseLine, axisLine, messageLine, serialWhitelist
 } from "./protocol.js";
 import { mountCameraWorkspace } from "./guided-setup.js";
-import { needsPhysicalVerification, targetForStep, visualArmGeometry, manualVisualTip, SIM_WAYPOINTS, WORLD_WAYPOINTS, worldTargetForStep, lerpWorld } from "./simulator-motion.js";
+import { ICON_SCALE, TIP_OFFSET, binPoint2D, needsPhysicalVerification, targetForStep, visualArmGeometry, manualVisualTip, SIM_WAYPOINTS, WORLD_WAYPOINTS, worldTargetForStep, lerpWorld } from "./simulator-motion.js";
 import { create3DScene } from "./three-scene.js";
-import { CAMERA_DEFAULT,normalizeCameraConfig,cameraPosition,cameraLensPosition,cameraFitAssessment,BIN_ITEM_CAPACITY } from "./camera-layout.js";
+import { CAMERA_DEFAULT,freeBinIndex,fingerHalfGap,FINGER_THICKNESS_MM,PAD_THICKNESS_MM,normalizeCameraConfig,cameraPosition,cameraLensPosition,cameraFitAssessment,BIN_ITEM_CAPACITY } from "./camera-layout.js";
 
 const $ = id => document.getElementById(id);
 const labels = ["베이스", "어깨", "팔꿈치", "집게"];
@@ -80,7 +80,9 @@ function cameraCoordinatesText(c){
   const p=cameraPosition(c),lens=cameraLensPosition(c);
   const offsetCm=n=>(n>=0?"+":"")+(n/10).toFixed(1)+" cm";
   const fit=cameraFitAssessment(c);
-  const report=fit.aligned?"작업판과 촬영 범위가 일치합니다.":
+  const report=c.heightMm===650&&c.fovDeg===54&&c.offsetXmm===100&&!c.offsetZmm?
+    "A4 보정용 넓은 시야입니다. 실제 영상에서 베이스와 종이, A·B·C, 보관함이 모두 보이는지 확인하세요.":
+    fit.aligned?"작업판과 촬영 범위가 일치합니다.":
     !fit.objectsCovered?"주의: 물체나 보관함 일부가 촬영 범위 밖입니다.":
     !fit.boardCovered?"주의: 작업판 일부가 촬영 범위 밖입니다.":
     "주의: 촬영 범위가 작업판보다 넓습니다. 높이와 화각을 조정하세요.";
@@ -88,6 +90,7 @@ function cameraCoordinatesText(c){
     " cm, 높이 "+(p.y/10).toFixed(1)+" cm, 좌우 Z "+(p.z/10).toFixed(1)+
     " cm · 렌즈 높이 약 "+(lens.y/10).toFixed(1)+" cm · 오프셋 ("+
     offsetCm(c.offsetXmm)+", "+offsetCm(c.offsetZmm)+"). "+
+    "수직에서 "+(Math.atan2(Math.hypot(c.offsetXmm,c.offsetZmm),p.y-5)*180/Math.PI).toFixed(1)+"° 기울여 작업판 중앙을 조준하세요. "+
     report+" 웹캠의 실제 화각과 16:9 지원 여부는 현장에서 확인하세요.";
 }
 function setCameraControls(c,{save=true}={}){
@@ -118,6 +121,10 @@ function initializeCameraControls(){
     bind(id,"change",()=>setCameraControls(readCameraControls()));
   }
   bind("resetCameraMount","click",()=>setCameraControls(CAMERA_DEFAULT));
+  bind("wideCameraMount","click",()=>{
+    setCameraControls({...CAMERA_DEFAULT,heightMm:650,offsetXmm:100,fovDeg:54});
+    $("viewFromMountedCamera").click();
+  });
   bind("viewFromMountedCamera","click",()=>{
     changeViewport("3d");
     if(state.view3d){
@@ -233,12 +240,16 @@ function syncSlots() {
 }
 function renderBinInventory() {
   const g=$("binItems");g.replaceChildren();
-  state.transferred.forEach((item,i)=>{
-    if(i===state.hiddenBinIndex)return;
-    const marker=svgEl("g",{transform:"translate("+(641+27*(i%4))+" "+(190+((i/4)|0)*24)+") scale(.48)"});
-    for(const c of iconForShape(item.shape))marker.appendChild(c);
+  function draw(index,shape){
+    const {x,y}=binPoint2D(index);
+    const marker=svgEl("g",{transform:"translate("+x+" "+y+") scale("+ICON_SCALE+")"});
+    marker.append(...iconForShape(shape));
     g.appendChild(marker);
+  }
+  state.transferred.forEach((item,i)=>{
+    if(i!==state.hiddenBinIndex)draw(item.binIndex??i,item.shape);
   });
+  if(state.previewInBin)draw(state.previewInBin.index,state.previewInBin.shape);
   if($("binSummary"))$("binSummary").textContent=state.transferred.length
     ? "보관함 "+state.transferred.length+"개 · "+state.transferred.map(item=>shapeLabel(item.shape)+"("+item.origin+"칸 출발)").join(", ")
     : "보관함 비어 있음";
@@ -249,15 +260,17 @@ function renderWorkspace() {
     const shape=state.observations[slot];
     $("mark"+slot).value=shape||"empty";
     const node=$("object"+slot);
-    node.replaceChildren(...iconForShape(shape||"empty"));
-    node.style.opacity=shape?"1":"0";
+    const visible=state.previewAtSlot?.slot===slot?state.previewAtSlot.shape:
+      state.hiddenSlot===slot?null:shape;
+    node.replaceChildren(...iconForShape(visible||"empty"));
+    node.style.opacity=visible?"1":"0";
   }
   renderBinInventory();
 }
 function transferObject(slot) {
   const shape=state.observations[slot];
   if(!shape)throw new Error(slot+"칸에 이동할 물체가 없습니다.");
-  state.transferred.push({shape,origin:slot});
+  state.transferred.push({shape,origin:slot,binIndex:state.mode==="sim"?state.simBinIndex:0});
   state.observations[slot]=null;
   state.hiddenBinIndex=null;state.hiddenSlot=null;state.previewAtSlot=null;state.previewInBin=null;
   renderWorkspace();
@@ -282,7 +295,7 @@ function clearSimCarry(){
 function attachSimCarry(shape){
   clearSimCarry();
   state.carriedShape=shape;
-  const g=svgEl("g",{id:"simCarried",transform:"translate(0 28) scale(.42)"});
+  const g=svgEl("g",{id:"simCarried",transform:"translate(0 "+TIP_OFFSET+") scale("+ICON_SCALE+")"});
   for(const c of iconForShape(shape))g.appendChild(c);
   $("gripper").appendChild(g);
   sync3D(true);
@@ -299,9 +312,10 @@ function renderRobot(angles=state.angles) {
   $("armJoint").setAttribute("cx",joint.x);
   $("armJoint").setAttribute("cy",joint.y);
   $("gripper").setAttribute("transform","translate("+tip.x+" "+tip.y+")");
-  const wide=12+Math.abs(angles[3]-90)*.2;
-  $("finger1").setAttribute("d","M-21 0 L-"+wide+" 22 L-8 22");
-  $("finger2").setAttribute("d","M21 0 L"+wide+" 22 L8 22");
+  const inner=fingerHalfGap(angles[3],Boolean(state.carriedShape))-FINGER_THICKNESS_MM/2-PAD_THICKNESS_MM;
+  const wide=inner+4;
+  $("finger1").setAttribute("d","M-"+wide+" 0 V34");
+  $("finger2").setAttribute("d","M"+wide+" 0 V34");
   sync3D(false);
 }
 function refreshSliders(){
@@ -379,7 +393,7 @@ function showModeWarning(){
 async function simulatedMove(angles,label,token){
   const startAngles=[...state.angles];
   const from=state.simTip||manualVisualTip(startAngles);
-  const target=targetForStep(label);
+  const target=targetForStep(label,{binIndex:state.simBinIndex});
   const from3D=state.simTarget3d||WORLD_WAYPOINTS.HOME;
   const target3D=worldTargetForStep(label,{binIndex:state.simBinIndex});
   const duration=660,begin=performance.now();
@@ -447,7 +461,8 @@ async function runPick(){
   }else {
     if(!reverse && state.transferred.length>=BIN_ITEM_CAPACITY)
       throw new Error("시뮬레이터 보관함은 "+BIN_ITEM_CAPACITY+"개까지 배치할 수 있습니다. 물체를 먼저 반환해 주세요.");
-    state.simBinIndex=reverse?selected.index:state.transferred.length;
+    state.simBinIndex=reverse?(state.transferred[selected.index].binIndex??selected.index)
+      :freeBinIndex(state.transferred);
     sequence=reverse?buildReturnSequence(slot,SIM_POSES,open,close)
       :buildPickSequence(slot,SIM_POSES,open,close);
   }
@@ -468,15 +483,12 @@ async function runPick(){
         attachSimCarry(p.shape);
         log("SIM "+(reverse?"보관함":"작업대")+" 물체 집기 표현");
       }
-      if(state.mode==="sim" && i===6){
+      // Place before the opening stroke so the jaws move independently.
+      if(state.mode==="sim" && i===5){
         if(reverse)state.previewAtSlot={slot,shape:p.shape};
         else state.previewInBin={index:state.simBinIndex,shape:p.shape};
         clearSimCarry();
-        if(reverse){
-          const obj=$("object"+slot);
-          obj.replaceChildren(...iconForShape(p.shape));
-          obj.style.opacity="1";
-        }
+        renderWorkspace();
         log("SIM "+(reverse?slot+"칸":"보관함")+" 물체 놓기 표현");
       }
     }
@@ -642,7 +654,7 @@ async function stopNow(){
     try{await writeLine("STOP\n")}catch(err){log("STOP USB 전송 실패: "+err.message,"error");}
   }
   rejectWaiters("정지 명령");
-  state.running=false;
+  // The active operation releases the lock after restoring its workspace.
   status("정지 명령");
   $("connectionBadge").textContent=state.connected?"정지됨":"연결 안 됨";
   log("동작 중지. 소프트웨어 정지는 실제 전원 차단을 대신하지 않습니다.","warning");
@@ -757,6 +769,7 @@ async function loadModel(){
   log("Teachable Machine 이미지 모델 로드: "+url);
 }
 async function predictSlots(){
+  if(state.running)throw new Error("작업이 끝난 뒤 사진을 분류하세요.");
   if(!state.model)throw new Error("학습된 이미지 모델을 먼저 불러오세요.");
   const video=$("camera");
   if(!state.stream||!video.videoWidth)throw new Error("카메라를 먼저 켜고 영상이 표시되는지 확인하세요.");
@@ -768,6 +781,7 @@ async function predictSlots(){
     ctx.clearRect(0,0,224,224);
     ctx.drawImage(video,w*i,0,w,h,0,0,224,224);
     const predictions=await state.model.predict(canvas);
+    if(state.running)return;
     predictions.sort((a,b)=>b.probability-a.probability);
     const best=predictions[0],shape=normalizeShape(best?.className);
     const slot=SLOTS[i];
@@ -796,13 +810,14 @@ function bind(id,event,fn){
   });
 }
 function boot(){
+  for(const slot of SLOTS)$("object"+slot).setAttribute("transform","scale("+ICON_SCALE+")");
   buildSliders();restoreCalibration();renderRobot();
   initialize3D();
   initializeCameraControls();
   mountCameraWorkspace({state,onLog:message=>log(message)});
   log("시뮬레이터 시작. Arduino 연결 전 실제 모터는 움직이지 않습니다.");
   bind("runMode","change",setRunMode);
-  bind("view3D","click",()=>changeViewport("3d"));
+  bind("view3D","click",()=>{changeViewport("3d");state.view3d?.leaveMountedView();});
   bind("view2D","click",()=>changeViewport("2d"));
   bind("resetCamera3D","click",()=>state.view3d?.resetCamera());
   bind("resetSim","click",resetObservations);
@@ -813,6 +828,7 @@ function boot(){
   }
   bind("execute","click",runPick);
   bind("home","click",()=>{
+    if(state.running)return;
     const home=state.mode==="sim"?SIM_POSES.HOME:state.calibration.HOME;
     if(!home)throw new Error("실물 HOME 위치를 보정하세요.");
     state.angles=[...home];
@@ -855,6 +871,7 @@ function boot(){
     const target=e.target;
     if(target?.closest("input,textarea,select,button,[contenteditable]"))return;
     if(e.code==="Space"){e.preventDefault();await stopNow();return;}
+    if(state.running)return;
     if(/^[1-4]$/.test(e.key))state.selectedJoint=Number(e.key)-1;
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
       e.preventDefault();

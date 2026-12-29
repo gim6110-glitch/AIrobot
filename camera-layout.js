@@ -10,8 +10,8 @@ export const SLOT_CENTERS=Object.freeze({
   C:Object.freeze({x:190,z:115})
 });
 export const SLOT_SIZE_MM=80;
-export const BIN_CENTER=Object.freeze({x:305,y:0,z:145});
-export const BIN_SIZE_MM=Object.freeze({widthX:106,depthZ:82,wall:6});
+export const BIN_CENTER=Object.freeze({x:311,y:0,z:85});
+export const BIN_SIZE_MM=Object.freeze({widthX:122,depthZ:96,wall:4});
 export const CAMERA_TARGET=Object.freeze({x:WORK_SURFACE.x,y:WORK_SURFACE.y,z:WORK_SURFACE.z});
 export const CAMERA_STAND=Object.freeze({x:430,y:0,z:-165});
 export const CAMERA_DEFAULT=Object.freeze({
@@ -22,16 +22,20 @@ export const CAMERA_OPTICAL_INSET_MM=20;
 export const ITEM_ORIGIN_BELOW_TIP_MM=25;
 export const ITEM_RADIUS_MM=18;
 export const FINGER_THICKNESS_MM=9;
-export const GRIP_CONTACT_COMPRESSION_MM=1.5;
+export const PAD_THICKNESS_MM=2;
 export const FINGER_HALF_GAP_CLOSED_MM=
-  ITEM_RADIUS_MM+FINGER_THICKNESS_MM/2-GRIP_CONTACT_COMPRESSION_MM;
+  ITEM_RADIUS_MM+FINGER_THICKNESS_MM/2+PAD_THICKNESS_MM;
 export const FINGER_HALF_GAP_OPEN_MM=32;
 const BIN_OFFSETS=Object.freeze([
-  Object.freeze({x:-20,y:0,z:-16}),
-  Object.freeze({x:-20,y:0,z:16}),
-  Object.freeze({x:18,y:0,z:0})
+  Object.freeze({x:-37.5,y:0,z:0}),
+  Object.freeze({x:0,y:0,z:0}),
+  Object.freeze({x:37.5,y:0,z:0})
 ]);
 export const BIN_ITEM_CAPACITY=BIN_OFFSETS.length;
+export function freeBinIndex(items){
+  const used=new Set(items.map((item,i)=>item.binIndex??i));
+  return BIN_OFFSETS.findIndex((_,i)=>!used.has(i));
+}
 
 export function normalizeCameraConfig(input={}){
   const raw={...CAMERA_DEFAULT,...input};

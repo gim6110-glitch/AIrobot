@@ -4,7 +4,7 @@ import {
  CAMERA_DEFAULT,normalizeCameraConfig,cameraPosition,cameraLensPosition,cameraAxes,
  WORK_SURFACE,SLOT_CENTERS,SLOT_SIZE_MM,BIN_CENTER,BIN_SIZE_MM,
  cameraFitAssessment,CAMERA_ASPECT,footprintCorners,
- gripObjectOrigin,fingerHalfGap,ITEM_RADIUS_MM,FINGER_THICKNESS_MM,
+ gripObjectOrigin,fingerHalfGap,ITEM_RADIUS_MM,FINGER_THICKNESS_MM,PAD_THICKNESS_MM,
  binItemOffset,BIN_ITEM_CAPACITY
 } from "../camera-layout.js";
 import {WORLD_WAYPOINTS,worldTargetForStep} from "../simulator-motion.js";
@@ -49,12 +49,9 @@ test("storage bin pickup/deposit aligns first/second/third object centers",()=>{
   }
 });
 test("closed finger pads contact all four similarly sized marked carrier discs",()=>{
-  for(const shape of ["circle","triangle","star","cross"]){
-    const inner=fingerHalfGap(110,true)-FINGER_THICKNESS_MM/2;
-    assert.ok(inner<ITEM_RADIUS_MM,"contact for "+shape);
-    assert.ok(inner>ITEM_RADIUS_MM-3,"avoid deep interpenetration");
-  }
-  assert.ok(fingerHalfGap(75,false)-FINGER_THICKNESS_MM/2>ITEM_RADIUS_MM+5);
+  const inner=angle=>fingerHalfGap(angle,false)-FINGER_THICKNESS_MM/2-PAD_THICKNESS_MM;
+  assert.equal(inner(110),ITEM_RADIUS_MM);
+  assert.ok(inner(75)>ITEM_RADIUS_MM+5);
   assert.equal(fingerHalfGap(110,false),fingerHalfGap(110,true));
 });
 test("star is independent from the existing cross and can be used in commands",()=>{
@@ -135,7 +132,7 @@ test("three bin carriers fit inside walls and never overlap each other",()=>{
   }
   for(let i=0;i<offsets.length;i++)for(let j=i+1;j<offsets.length;j++){
     const gap=Math.hypot(offsets[i].x-offsets[j].x,offsets[i].z-offsets[j].z);
-    assert.ok(gap>ITEM_RADIUS_MM*(1+0.7),"carried marker must clear existing 0.7-scale marker");
+    assert.ok(gap>2*ITEM_RADIUS_MM,"all three markers keep their full diameter");
   }
 });
 test("mounted camera uses a letterboxed 16:9 optical viewport",async()=>{
@@ -153,4 +150,35 @@ test("actual webcam overlay never crops an image that the classifier sees in ful
   assert.ok(css.includes("object-fit:contain"));
   assert.ok(js.includes("video.parentElement.style.aspectRatio"));
   assert.ok(js.includes("aspectRatio:{ideal:16/9}"));
+});
+
+test("removing the middle carrier never shifts another target in either view",async()=>{
+  const {freeBinIndex}=await import("../camera-layout.js");
+  const {targetForStep,binPoint2D,TIP_OFFSET}=await import("../simulator-motion.js");
+  const items=[{binIndex:0},{binIndex:1},{binIndex:2}];
+  assert.equal(freeBinIndex(items),-1);
+  items.splice(1,1);
+  assert.equal(freeBinIndex(items),1);
+  for(let binIndex=0;binIndex<3;binIndex++){
+    const p=targetForStep("PLACE_BIN (잡기)",{binIndex});
+    assert.deepEqual({x:p.x,y:p.y+TIP_OFFSET},binPoint2D(binIndex));
+    assert.equal(targetForStep("HOVER_BIN",{binIndex}).x,p.x);
+  }
+});
+
+test("the lens frustum projects exactly onto the preview edges at each tilt",async()=>{
+  const {PerspectiveCamera,Vector3}=await import("three");
+  const {CAMERA_TARGET:t}=await import("../camera-layout.js");
+  for(const c of [CAMERA_DEFAULT,{...CAMERA_DEFAULT,offsetXmm:110,offsetZmm:-65},{...CAMERA_DEFAULT,offsetXmm:100,heightMm:650,fovDeg:54}]){
+    const lens=cameraLensPosition(c);
+    const camera=new PerspectiveCamera(c.fovDeg,CAMERA_ASPECT,1,2200);
+    camera.position.copy(lens);
+    camera.up.set(1,0,0);
+    camera.lookAt(t.x,t.y,t.z);
+    camera.updateMatrixWorld();
+    footprintCorners(c).forEach((p,i)=>{
+      const v=new Vector3(p.x,p.y,p.z).project(camera);
+      assert.ok(almost(v.x,[-1,1,1,-1][i])&&almost(v.y,[-1,-1,1,1][i]));
+    });
+  }
 });
