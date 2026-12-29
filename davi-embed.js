@@ -14,6 +14,7 @@ export function classroom(readTrials) {
     html,body { background:#f4f7fc; color:#102442; font-family:system-ui,"Malgun Gothic",sans-serif; overflow-wrap:anywhere; }
     body {display:flow-root; margin:0}
     .shell {min-height:0}
+    .shell .stack{min-width:0}
     body>header, body>div:first-child:not(.shell),.shell>.topbar,.shell>.hero,.shell>.bottom,.shell>footer,
     .switch-row,.panel.calibrate,.axis-check,.axis-check+p,.sensors details.subpanel,.connection>:not(#stop),.manual #sendPose {display:none!important}
     .shell main,body>main {padding:14px;gap:14px;box-sizing:border-box}
@@ -39,7 +40,20 @@ export function classroom(readTrials) {
     .shell .kicker{color:#097469}
     .shell .chat-form input {min-width:0}
     .davi-note {font-size:14px;font-weight:600;color:#097469;display:block}
+    .shell main {grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr)}
+    body>main #save,body>main #reset,body>main #stopAnim {background:#edf2ff;color:#1646b4;border:1px solid #c8d7fa}
+    body>main #student3d {border-radius:10px}
+    @media(max-width:940px){
+      .shell main{grid-template-columns:minmax(0,1fr)}
+      .shell main>.stack {display:contents}
+      .shell .lab {order:-3}
+      .shell .chat {order:-2}
+      .shell .sensors {order:-1}
+    }
     @media(max-width:800px){
+      body>main .layout>div:last-child{display:contents}
+      body>main .layout>div:last-child>section:first-child{order:-1}
+      body>main .layout {gap:0}
       body>main .layout {grid-template-columns:minmax(0,1fr)}
       .shell main,body>main{padding:8px}
       body>main>section:first-child label{width:100%}
