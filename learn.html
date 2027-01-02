@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>로봇팔 따라하기</title>
+<meta name="claude:search" content="AI 로봇팔 32차시 수업 페이지. 학생이 차시별 따라하기를 체크하고 활동지를 적으며, 팔·사진 AI·말 AI·합치기·기록·패드·보드 연습실을 브라우저에서 직접 써 본다. 기초와 심화로 나뉜 로봇 실습 교재.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a22);--soft:light-dark(#eef4f3,#172630);--ink:light-dark(#12303f,#e8f0f2);--dim:light-dark(#4d6672,#a5b8c0);--line:light-dark(#c9d7d9,#31454f);--key:light-dark(#0a6f70,#5cc7c2);--hot:light-dark(#c44a14,#ff9160);--ai:light-dark(#2456a6,#8db4f2);--on:light-dark(#fff,#0f1a22);--deep:light-dark(#12303f,#08121a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}h2{font-size:24px;line-height:1.3;margin:36px 0 12px;font-weight:800}h3{font-size:18px;margin:20px 0 6px}
+p{margin:0 0 10px;max-width:70ch}a{color:var(--key)}small,.dim{color:var(--dim);font-size:14px}
+main{max-width:1180px;margin:auto;padding:24px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left))}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}.top div{max-width:1180px;margin:auto;padding:8px 16px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.top a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:8px;flex:none;font-size:15px}.top a:hover,.top a.on{background:#ffffff26}.top b{flex:none;margin-right:10px}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:2px solid var(--key);border-radius:10px;background:var(--bg);color:var(--key);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.go,.btn.go{background:var(--key);color:var(--on)}button.stop{background:var(--hot);border-color:var(--hot);color:var(--on)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}input[type=range]{padding:0;accent-color:var(--key)}input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--key);flex:none}textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:15px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.row>label{flex:1 1 130px}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:middle}th{background:var(--soft);font-weight:700}td input{border:0;padding:4px;min-height:38px;min-width:64px;background:none}
+.say{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0}.say b{color:var(--key)}.say.bad b,.bad{color:var(--hot)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;background:var(--soft);margin:-24px calc(50% - 50vw) 0;padding:28px max(16px,calc(50vw - 574px))}.hero svg{width:100%;height:auto}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 28px}.mods h3{margin:0 0 4px;border-bottom:3px solid var(--ink);padding-bottom:6px}.mods a{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:44px}.mods a i{font-style:normal;font-weight:800;color:var(--key);width:26px;flex:none}.mods a em{font-style:normal;margin-left:auto;color:var(--dim);font-size:14px;flex:none}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.steps b{display:block}.steps label{display:flex;gap:12px;font-size:16px;width:100%;cursor:pointer}.steps .done{opacity:.55}
+.adv{border:2px solid var(--ai);border-radius:14px;padding:4px 18px 14px;margin-top:30px}.adv h2{color:var(--ai);margin-top:14px}.tch{background:light-dark(#fff4e8,#33241a);border-radius:12px;padding:12px 16px;margin:16px 0}
+.bar{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:15px;margin:5px 0}.bar span{height:16px;background:var(--soft);border-radius:4px;overflow:hidden;position:relative}.bar span i{position:absolute;inset:0 auto 0 0;background:var(--ai)}
+.thumbs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 12px}.thumbs canvas{width:46px;height:46px;border-radius:5px;cursor:pointer;border:3px solid transparent}.thumbs canvas.x{border-color:var(--hot)}.thumbs canvas.sel{border-color:var(--ai)}
+.cm td.n{text-align:center;font-weight:700}.pic{background:var(--soft);border-radius:14px}.pic svg{display:block;width:100%;height:auto}.cam{position:relative;max-width:560px;background:#000;border-radius:12px;overflow:hidden}.cam video{display:block;width:100%}.roi{position:absolute;border:3px solid #ffb38a;color:#fff;font-weight:800;padding:2px 6px;touch-action:none;cursor:move}
+dialog{border:0;border-radius:14px;padding:20px;max-width:640px;width:92vw;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}
+@media(max-width:820px){.two,.hero{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){table{font-size:14px}th,td{padding:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.noprint,button{display:none!important}body{font-size:11pt}main{padding:0}.steps li,tr{break-inside:avoid}}
+</style></head><body>
+<nav class="top" aria-label="메뉴"><div><b>로봇팔 따라하기</b><a href="#home">차시</a><a href="#make">만들기</a><a href="#arm">팔</a><a href="#photo">사진 AI</a><a href="#word">말 AI</a><a href="#mission">합치기</a><a href="#record">기록</a><a href="#pad">패드</a><a href="#board">보드</a></div></nav>
+<main id="main"><noscript>이 페이지는 자바스크립트를 켜야 쓸 수 있습니다.</noscript></main><dialog id="dlg"></dialog>
+<footer style="background:var(--soft);padding:20px 16px"><div style="max-width:1148px;margin:auto"><small>관절 길이와 범위는 <a href="https://github.com/meisben/easyEEZYbotARM">easyEEZYbotARM</a>(MIT), 로봇팔 모양은 <a href="https://www.thingiverse.com/thing:1454048">EEZYbotARM Mk2</a>(daGHIZmo, CC BY-NC)를 바탕으로 했습니다. 화면 속 계산과 아두이노 프로그램은 컴퓨터에서 시험했고, 실물 로봇팔에서는 선생님이 먼저 확인한 뒤 쓰세요.</small></div></footer>
+<script>
+/* 로봇팔 따라하기 · 계산 모음 (화면 없이도 돌아가는 순수 함수만)
+   길이와 관절 한계: easyEEZYbotARM(MIT, github.com/meisben/easyEEZYbotARM)의 측정값. 식과 코드는 새로 작성 */
+const Core = (() => {
+  const D = Math.PI / 180;
+  // ── 기구학
+  const LEN = { base: 92, main: 135, fore: 147, hand: 87 };
+  const GEAR = 2.05, TURN = 30, LIFT = [39, 120];
+  const BOARD = 60, REACH = 275, GRIP = 72, OVER = 117, DROP = 75;
+  const SLOTS = { A: -27, B: -16.2, C: -5.4, 보관함: 16.2 };
+  const bendOf = lift => [-0.6755 * lift - 70.768, -0.7165 * lift - 13.144];
+  function forward(j) {
+    const f = (j.lift + j.bend) * D;
+    const r = LEN.main * Math.cos(j.lift * D) + LEN.fore * Math.cos(f) + LEN.hand;
+    return { r, x: r * Math.cos(j.turn * D), y: r * Math.sin(j.turn * D), z: LEN.base + LEN.main * Math.sin(j.lift * D) + LEN.fore * Math.sin(f) };
+  }
+  function inverse(p) {
+    const r = Math.hypot(p.x, p.y) - LEN.hand, h = p.z - LEN.base;
+    const c = (r * r + h * h - LEN.main ** 2 - LEN.fore ** 2) / (2 * LEN.main * LEN.fore);
+    if (Math.abs(c) > 1) return null;
+    const b = -Math.acos(c);
+    const l = Math.atan2(h, r) - Math.atan2(LEN.fore * Math.sin(b), LEN.main + LEN.fore * Math.cos(b));
+    return { turn: Math.atan2(p.y, p.x) / D, lift: l / D, bend: b / D };
+  }
+  function why(j) {
+    if (!j) return "팔 길이로는 닿지 않는 거리예요.";
+    const [a, b] = bendOf(j.lift), e = 1e-6;
+    if (Math.abs(j.turn) > TURN + e) return "몸통은 좌우 30°까지만 돌아요.";
+    if (j.lift < LIFT[0] - e) return "위팔을 더 숙일 수 없어요. 가까이 오거나 높이 들어요.";
+    if (j.lift > LIFT[1] + e) return "위팔을 더 젖힐 수 없어요. 조금 멀리 가요.";
+    if (j.bend < a - e) return "팔꿈치가 더 굽혀지지 않아요. 조금 높이 들어요.";
+    if (j.bend > b + e) return "팔꿈치가 더 펴지지 않아요. 낮추거나 가까이 와요.";
+    return null;
+  }
+  const toServo = j => [90 - GEAR * j.turn, 180 - j.lift, 135 + j.lift + j.bend];
+  const fromServo = s => ({ turn: (90 - s[0]) / GEAR, lift: 180 - s[1], bend: s[2] - 135 - (180 - s[1]) });
+  const wideOf = claw => Math.max(0, (claw - 60) * 50 / 60);
+  const clawFor = mm => 60 + mm * 60 / 50;
+  const HOME = { turn: 0, lift: 95, bend: -115 };
+  const spot = (slot, z = GRIP) => ({ x: REACH * Math.cos(SLOTS[slot] * D), y: REACH * Math.sin(SLOTS[slot] * D), z });
+  /** 집어서 옮기는 차례: 이름, 서보 네 각도 */
+  function carry(from, to = "보관함", { adj = {}, open: O = 120, hold: H = 84 } = {}) {
+    // adj: 실물에서 맞춘 칸별 차이 { A: {turn, far, up}, ... }
+    const at = (s, z) => { const a = adj[s] || {}, r = REACH + (a.far || 0), t = (SLOTS[s] + (a.turn || 0)) * D; return toServo(inverse({ x: r * Math.cos(t), y: r * Math.sin(t), z: z + (a.up || 0) })); };
+    return [
+      [`${from}칸 위로 가기`, [...at(from, OVER), O]], ["내려가기", [...at(from, GRIP), O]], ["물기", [...at(from, GRIP), H]],
+      ["들어 올리기", [...at(from, OVER + 8), H]], [`${to} 위로 옮기기`, [...at(to, OVER + 8), H]], ["내리기", [...at(to, DROP), H]],
+      ["놓기", [...at(to, DROP), O]], ["물러나기", [...at(to, OVER + 8), O]], ["기다리는 자세", [...toServo(HOME), O]],
+    ];
+  }
+
+  // ── 난수 (씨앗이 같으면 같은 결과)
+  function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // ── 연습 사진 그리기: 위에서 내려다본 칸 하나
+  const CLASSES = ["동그라미", "세모", "십자", "아무것도 없음"];
+  const TINT = [[214, 72, 62], [58, 150, 88], [60, 104, 190]];
+  const smooth = (v, w) => Math.min(1, Math.max(0, 0.5 - v / w));
+  function shapeDist(k, x, y) {            // 안쪽이 음수
+    if (k === 0) return Math.hypot(x, y) - 0.5;
+    if (k === 1) { const q = Math.sqrt(3); let d = -1e9; for (const [a, b] of [[0, 1], [-q / 2, -0.5], [q / 2, -0.5]]) d = Math.max(d, a * x + b * y - 0.31); return d; }
+    const a = Math.abs(x), b = Math.abs(y);
+    return Math.min(Math.max(a - 0.54, b - 0.18), Math.max(b - 0.54, a - 0.18));
+  }
+  /** cond: 밝음 | 어두움 | 비스듬 | 그림자 */
+  function picture(k, cond, rand, S = 48) {
+    const px = new Uint8ClampedArray(S * S * 4);
+    const light = cond === "어두움" ? 0.42 + rand() * 0.16 : 0.88 + rand() * 0.2;
+    const rot = rand() * 2 * Math.PI, sway = cond === "비스듬" ? 0.34 : 0.16;
+    const cx = (rand() - 0.5) * sway, cy = (rand() - 0.5) * sway, size = cond === "비스듬" ? 0.8 + rand() * 0.45 : 0.95 + rand() * 0.15;
+    const squash = cond === "비스듬" ? 0.68 + rand() * 0.2 : 1;
+    const tint = k < 3 ? TINT[k] : null, paper = [226, 222, 212];
+    const sh = rand() * 2 * Math.PI, blur = 0.05 + rand() * 0.04, edge = rand() * 0.3 - 0.1;
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      const u = (i + 0.5) / S * 2 - 1, v = (j + 0.5) / S * 2 - 1;
+      let a = 0;
+      if (k < 3) {
+        const x0 = (u - cx) / size, y0 = (v - cy) / size / squash;
+        const x = x0 * Math.cos(rot) + y0 * Math.sin(rot), y = -x0 * Math.sin(rot) + y0 * Math.cos(rot);
+        a = smooth(shapeDist(k, x, y), blur * 2);
+      }
+      const line = Math.max(Math.abs(u), Math.abs(v)) > 0.94 ? 0.6 : 1;
+      let L = light * line;
+      if (cond === "그림자" && u * Math.cos(sh) + v * Math.sin(sh) > edge) L *= 0.55;
+      for (let c = 0; c < 3; c++) px[(j * S + i) * 4 + c] = ((tint ? tint[c] * a + paper[c] * (1 - a) : paper[c]) * L) + (rand() - 0.5) * 16;
+      px[(j * S + i) * 4 + 3] = 255;
+    }
+    return { data: px, size: S };
+  }
+  // ── 사진 → 숫자 (회색 20×20칸의 평균 밝기)
+  const N = 20;
+  function feature(img) {
+    const { data, size: S } = img, f = new Float32Array(N * N), n = new Float32Array(N * N);
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      const q = Math.floor(j * N / S) * N + Math.floor(i * N / S), p = (j * S + i) * 4;
+      f[q] += (data[p] * 0.3 + data[p + 1] * 0.59 + data[p + 2] * 0.11) / 255; n[q]++;
+    }
+    for (let q = 0; q < f.length; q++) f[q] = f[q] / n[q] * 2 - 1;
+    return f;
+  }
+  // ── 작은 신경망: 입력 400 → 숨은 층 → 갈래 수
+  function Net(inN, hid, out, seed = 7) {
+    const r = rng(seed), W = [new Float32Array(inN * hid), new Float32Array(hid), new Float32Array(hid * out), new Float32Array(out)];
+    for (const k of [0, 2]) { const s = Math.sqrt(2 / (k ? hid : inN)); for (let i = 0; i < W[k].length; i++) W[k][i] = (Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())) * s; }
+    const M = W.map(w => new Float32Array(w.length)), V = W.map(w => new Float32Array(w.length)); let t = 0;
+    const h = new Float32Array(hid), z = new Float32Array(out);
+    function run(x) {
+      for (let b = 0; b < hid; b++) { let s = W[1][b]; for (let a = 0; a < inN; a++) s += W[0][a * hid + b] * x[a]; h[b] = s > 0 ? s : 0; }
+      let m = -1e9; for (let c = 0; c < out; c++) { let s = W[3][c]; for (let b = 0; b < hid; b++) s += W[2][b * out + c] * h[b]; z[c] = s; if (s > m) m = s; }
+      let e = 0; for (let c = 0; c < out; c++) { z[c] = Math.exp(z[c] - m); e += z[c]; } for (let c = 0; c < out; c++) z[c] /= e; return z;
+    }
+    function step(batch, lr) {
+      const G = W.map(w => new Float32Array(w.length)); let loss = 0;
+      for (const [x, y] of batch) {
+        run(x); loss -= Math.log(z[y] + 1e-9); const dh = new Float32Array(hid);
+        for (let c = 0; c < out; c++) { const g = z[c] - (c === y); G[3][c] += g; for (let b = 0; b < hid; b++) { G[2][b * out + c] += g * h[b]; dh[b] += g * W[2][b * out + c]; } }
+        for (let b = 0; b < hid; b++) if (h[b] > 0) { G[1][b] += dh[b]; for (let a = 0; a < inN; a++) G[0][a * hid + b] += dh[b] * x[a]; }
+      }
+      t++; const n = batch.length;
+      for (let k = 0; k < 4; k++) for (let i = 0; i < W[k].length; i++) { const g = G[k][i] / n + (k % 2 ? 0 : 1e-3 * W[k][i]); M[k][i] = 0.9 * M[k][i] + 0.1 * g; V[k][i] = 0.999 * V[k][i] + 0.001 * g * g; W[k][i] -= lr * (M[k][i] / (1 - 0.9 ** t)) / (Math.sqrt(V[k][i] / (1 - 0.999 ** t)) + 1e-8); }
+      return loss / n;
+    }
+    return { run: x => Array.from(run(x)), step, dump: () => W.map(w => Array.from(w, v => +v.toFixed(5))), load: d => d.forEach((w, k) => W[k].set(w)) };
+  }
+  /** set: [{f, y}], 한 에포크마다 onEpoch(번호, 손실) */
+  function* trainer(set, { epochs = 50, batch = 16, lr = 0.001, seed = 7, hid = 32, out = 4 } = {}) {
+    const net = Net(N * N, hid, out, seed), r = rng(seed + 1), idx = set.map((_, i) => i);
+    for (let e = 1; e <= epochs; e++) {
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      let L = 0, n = 0;
+      for (let i = 0; i < idx.length; i += batch) { L += net.step(idx.slice(i, i + batch).map(q => [set[q].f, set[q].y]), lr); n++; }
+      yield { epoch: e, loss: L / n, net };
+    }
+  }
+  const argmax = p => p.indexOf(Math.max(...p));
+  function confusion(net, set, k = 4) { const m = Array.from({ length: k }, () => Array(k).fill(0)), wrong = []; set.forEach((s, i) => { const p = net.run(s.f), g = argmax(p); m[s.y][g]++; if (g !== s.y) wrong.push({ i, y: s.y, g, p: p[g] }); }); return { m, wrong }; }
+  function scores(m) {
+    const n = m.flat().reduce((a, b) => a + b, 0), hit = m.reduce((a, r, i) => a + r[i], 0);
+    const rec = m.map((r, i) => { const s = r.reduce((a, b) => a + b, 0); return s ? r[i] / s : null; });
+    const pre = m.map((_, i) => { const s = m.reduce((a, r) => a + r[i], 0); return s ? m[i][i] / s : null; });
+    return { n, hit, acc: n ? hit / n : null, rec, pre };
+  }
+
+  // ── 말 AI: 글자 1~3개 조각 + 나이브 베이즈
+  const INTENTS = ["보관함에 넣기", "제자리로", "처음 자세로", "멈추기"];
+  const SAY = {
+    "보관함에 넣기": ["세모를 보관함에 넣어 줘", "십자를 상자에 담아 줘", "동그라미 좀 치워 줘", "세모 집어서 보관함으로 옮겨", "이 도형을 통에 넣어 주세요", "십자 정리해 줘"],
+    "제자리로": ["세모를 다시 돌려놔", "동그라미를 원래 자리에 놓아 줘", "십자 제자리로 보내 줘", "아까 그 도형 되돌려 줘", "보관함에서 꺼내 줘", "원위치 시켜 줘"],
+    "처음 자세로": ["처음 자세로 가", "기본 자세로 돌아가", "준비 자세 해 줘", "팔을 접고 쉬어", "대기 자세로 있어", "이제 쉬고 있어"],
+    "멈추기": ["멈춰", "그만 움직여", "잠깐 정지", "스톱", "지금 바로 멈춰 줘", "움직이지 마"],
+  };
+  const grams = s => { const t = " " + s.trim().replace(/\s+/g, " ") + " ", o = []; for (let n = 1; n <= 3; n++) for (let i = 0; i + n <= t.length; i++) { const g = t.slice(i, i + n); if (g.trim()) o.push(g); } return o; };
+  function teachWords(book) {
+    const names = Object.keys(book), vocab = new Set(), cnt = {}, tot = {}; let docs = 0;
+    for (const k of names) { cnt[k] = new Map(); tot[k] = 0; docs += book[k].length; for (const s of book[k]) for (const g of grams(s)) { vocab.add(g); cnt[k].set(g, (cnt[k].get(g) || 0) + 1); tot[k]++; } }
+    return s => {
+      const gs = grams(s).filter(g => vocab.has(g));
+      const lp = names.map(k => Math.log(book[k].length / docs) + gs.reduce((a, g) => a + Math.log(((cnt[k].get(g) || 0) + 1) / (tot[k] + vocab.size)), 0));
+      const m = Math.max(...lp), e = lp.map(v => Math.exp(v - m)), z = e.reduce((a, b) => a + b, 0);
+      const p = e.map(v => v / z), b = argmax(p); return { intent: names[b], p: p[b], all: names.map((n, i) => [n, p[i]]), known: gs.length };
+    };
+  }
+  const WORDS = [["동그라미", /동그라미|동그란|원형|빨간/], ["세모", /세모|삼각/], ["십자", /십자|플러스|더하기/]];
+  const NO = /(지\s*마|지\s*말|말고|안\s*돼|하면\s*안)/, HALT = /(멈춰|멈추|그만|정지|스톱|잠깐|움직이지\s*마)/;
+  /** 말 → { 뜻, 대상들, 판정 } . rules=false면 규칙 없이 AI만 */
+  function listen(text, ai, rules = true) {
+    const s = text.normalize("NFC").trim(), who = WORDS.filter(([, r]) => r.test(s)).map(([n]) => n), g = ai(s);
+    if (rules) {
+      if (!s) return { act: "되묻기", who, g, why: "들은 말이 없어요." };
+      if (HALT.test(s)) return { act: "멈춤", who, g, why: "멈추라는 말이 있으면 무조건 멈춰요." };
+      if (NO.test(s)) return { act: "되묻기", who, g, why: "하지 말라는 뜻이 섞여 있어요. 지어내지 않고 되물어요." };
+    }
+    if (g.intent === "멈추기") return { act: "멈춤", who, g, why: "말 AI가 멈추기로 읽었어요." };
+    if (g.intent === "처음 자세로") return { act: "처음 자세", who, g, why: "말 AI가 처음 자세로 읽었어요." };
+    if (rules && who.length !== 1) return { act: "되묻기", who, g, why: who.length ? "도형이 두 개 이상이에요. 하나만 골라 달라고 해요." : "어떤 도형인지 몰라요." };
+    return { act: g.intent === "제자리로" ? "돌려놓기" : "넣기", who, g, why: `말 AI가 '${g.intent}'로 읽었어요.` };
+  }
+  /** 말 + 사진 → 실행·보류·정지. view: {A:{name,p},B:..,C:..} */
+  function decide(h, view, min = 0.8) {
+    if (h.act === "멈춤") return { go: "정지", why: "멈춤이 언제나 먼저예요." };
+    if (h.act === "되묻기") return { go: "보류", why: h.why };
+    if (h.act === "처음 자세") return { go: "실행", why: "물건을 집지 않는 동작이에요.", home: true };
+    if (h.act === "돌려놓기") return { go: "보류", why: "이 연습에서는 보관함에 넣기만 실행해요." };
+    const t = h.who[0]; if (!t) return { go: "보류", why: "대상이 없어요. 되물어요." };
+    const at = ["A", "B", "C"].filter(k => view[k].name === t);
+    if (!at.length) return { go: "보류", why: `사진에서 ${t}를 찾지 못했어요.` };
+    if (at.length > 1) return { go: "보류", why: `${t}가 ${at.join("·")}칸에 모두 있어요. 어느 것인지 되물어요.` };
+    if (view[at[0]].p < min) return { go: "보류", why: `${at[0]}칸 점수 ${view[at[0]].p.toFixed(2)}가 기준 ${min.toFixed(2)}보다 낮아요.` };
+    return { go: "실행", why: `${t}가 ${at[0]}칸에 하나뿐이고 점수도 충분해요.`, from: at[0], what: t, more: h.who.length > 1 };
+  }
+
+  // ── 성공률의 범위 (윌슨, 95%)
+  function wilson(k, n, z = 1.96) { if (!n) return null; const p = k / n, d = 1 + z * z / n, c = (p + z * z / 2 / n) / d, w = z * Math.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / d; return [Math.max(0, c - w), Math.min(1, c + w)]; }
+  /** 피셔 정확 검정 (양쪽) */
+  function fisher(a, b, c, d) {
+    const lf = [0]; for (let i = 1; i <= a + b + c + d; i++) lf[i] = lf[i - 1] + Math.log(i);
+    const P = (w, x, y, z) => Math.exp(lf[w + x] + lf[y + z] + lf[w + y] + lf[x + z] - lf[w] - lf[x] - lf[y] - lf[z] - lf[w + x + y + z]);
+    const p0 = P(a, b, c, d); let s = 0;
+    for (let w = Math.max(0, a - d); w <= Math.min(a + b, a + c); w++) { const q = P(w, a + b - w, a + c - w, d - a + w); if (q <= p0 * (1 + 1e-9)) s += q; }
+    return Math.min(1, s);
+  }
+  // ── 집게 패드: 도형 기둥 반지름 R, 홈 깊이 d, 벌어진 각 a
+  function pad({ thick = 6, depth = 2, angle = 90, post = 22 }) {
+    const half = angle / 2 * D, top = 2 * depth * Math.tan(half), R = post / 2;
+    const touch = R * Math.cos(half);                  // 접점이 가운데에서 떨어진 거리
+    return { min: thick - depth, top, touch: 2 * touch, two: touch <= top / 2, hold: 1 / Math.sin(half) };
+  }
+  return { LEN, GEAR, BOARD, REACH, GRIP, OVER, SLOTS, HOME, bendOf, forward, inverse, why, toServo, fromServo, wideOf, clawFor, spot, carry, rng, CLASSES, picture, feature, N, Net, trainer, argmax, confusion, scores, INTENTS, SAY, grams, teachWords, listen, decide, wilson, fisher, pad };
+})();
+
+
+const MODS=["문제와 시스템","3D 부품과 측정","서보와 제어","기준 실험과 사진","사진 AI","말 AI와 카메라","합치기와 비교","고치고 나누기"];
+const L=[{"n":1,"m":0,"t":"AI는 맞혔는데 왜 놓쳤을까","u":"mission","g":"'AI가 맞혔다'와 '로봇이 옮겼다'를 나눠 말한다.","p":"로봇팔 또는 이 페이지, 도형 3개","h":[["인식과 집기는 다른 일","사진 AI는 무엇이 어디 있는지만 알려 줍니다. 집게 폭, 미끄러짐, 무게는 모릅니다."],["실패에는 단계가 있다","알아듣기 → 보기 → 다가가기 → 물기 → 옮기기 → 놓기. 어디서 멈췄는지 알아야 고칩니다."],["이번 학기에 할 일","로봇을 움직이고, AI 두 개를 가르치고, 실패 기록을 근거로 집게 패드를 고칩니다."]],"s":[["합치기 연습실 열기","아래 '연습실 열기'를 누릅니다."],["명령 넣기","'세모를 보관함에 넣어 줘'를 넣고 '해석하기'를 누릅니다."],["계획 읽기","무엇을, 어디에서, 어디로 옮기는지 소리 내어 읽습니다."],["승인하기","계획이 맞으면 '승인하고 움직이기'를 누릅니다."],["어긋나게 하기","'처음대로'를 누르고 '집게를 15mm 어긋나게'를 켭니다."],["같은 명령 다시","똑같은 명령을 넣고 승인합니다. 이번에는 놓칩니다."],["두 번을 견주기","AI의 해석과 집기를 따로 ○×로 적습니다."],["첫 가설 쓰기","왜 놓쳤을지 한 문장으로 적습니다."]],"ok":"해석은 같은데 집기 결과가 달랐다는 것을 말할 수 있다.","no":"로봇이 움직이지 않으면 '승인하고 움직이기'를 눌렀는지 봅니다.","w":[["t",["장면","AI 해석 ○×","집기 ○×","멈춘 단계"],["처음","어긋나게 한 뒤"]],["q","나는 (      ) 때문에 놓쳤다고 생각한다. 왜냐하면 (      )."]],"a":{"t":"실패 단계를 더 잘게 나누기","s":["'집게를 15mm 어긋나게'를 끄고 세모를 두 칸에 놓아 봅니다.","이번 실패는 어느 단계인지 정하고, 01번 실패와 무엇이 다른지 씁니다.","로봇이 스스로 실패를 알아채려면 어떤 센서가 필요할지 하나 제안합니다."]}},
+{"n":2,"m":0,"t":"로봇팔의 막대와 관절","u":"arm","g":"네 관절의 이름과 움직임을 짚고 닿는 범위를 설명한다.","p":"두꺼운 종이 띠 2개, 할핀, 각도기, 모눈종이","h":[["막대는 링크, 꺾이는 곳은 관절","1번 몸, 2번 어깨, 3번 팔꿈치, 4번 집게. 위팔 135mm, 아래팔 147mm가 기준 길이입니다."],["각도를 알면 손끝 자리를 안다","위팔을 곧게(90°) 세우고 아래팔을 30° 숙이면 앞으로 147×cos30°+87=214mm, 높이 92+135−147×sin30°=154mm."],["자리를 알면 각도를 거꾸로 셈한다","셈한 각도가 관절 범위를 벗어나면 갈 수 없는 자리입니다."]],"s":[["부품 이름 찾기","연습실 그림에서 몸, 위팔, 아래팔, 집게를 짚습니다."],["종이 띠 만들기","띠를 13.5cm와 14.7cm로 자르고 할핀으로 잇습니다."],["어깨 고정","모눈종이 한 점에 위팔 끝을 꽂습니다."],["자세 1","위팔 90°, 아래팔은 수평보다 30° 아래. 끝점을 찍습니다."],["자세 2","위팔을 70°로 숙이고 끝점을 다시 찍습니다."],["여섯 점 찍기","각도를 바꿔 점을 여섯 개 찍고 이어 봅니다."],["화면과 견주기","연습실에서 위팔 90, 아래팔 −30을 맞추고 숫자를 적습니다."],["말로 설명하기","멀리 뻗으면 높이가 어떻게 되는지 짝에게 설명합니다."]],"ok":"닿는 점과 닿지 않는 점을 하나씩 짚고 까닭을 말한다.","no":"각도가 헷갈리면 모눈종이에 수평선(0°)을 먼저 긋습니다.","w":[["t",["자세","위팔","아래팔","앞으로(mm)","높이(mm)"],["1","2","3"]],["q","멀리 뻗으면 높이는 (      )해진다. 내 그림에서 찾은 근거:"]],"a":{"t":"거꾸로 셈하기","s":["앞 275mm, 높이 72mm로 가는 위팔과 아래팔 각도를 연습실에서 찾습니다.","심화 3 노트북의 '각도' 함수로 검산합니다.","앞 400mm는 왜 닿지 않는지 어깨~손목 거리와 두 팔 길이의 합을 견줍니다."]}},
+{"n":3,"m":0,"t":"무엇이 되면 성공일까","u":"record","g":"탐구 질문, 가설, 변인, 성공 기준을 잴 수 있는 말로 쓴다.","p":"01차시 첫 가설","h":[["기준은 시험하기 전에 정한다","결과를 본 뒤 기준을 바꾸면 무엇이든 성공이 됩니다."],["우리의 성공","칸의 도형을 물고, 떨어뜨리지 않고, 보관함 안에 세운다. 셋 중 하나라도 안 되면 실패입니다."],["한 번에 하나만 바꾼다","바꾸는 것은 하나, 나머지는 그대로 둡니다."]],"s":[["질문 고르기","'AI가 맞혀도 집기에 실패한다면 무엇을 바꿔야 할까?'를 우리 말로 바꿉니다."],["성공 세 조건","물기, 옮기기, 놓기를 눈으로 볼 수 있는 문장으로 씁니다."],["실패 이름","못 알아봄, 잘못 알아들음, 못 닿음, 미끄러짐, 부딪힘, 그 밖."],["바꿀 것 하나","집게 패드, 조명, 도형 중 하나를 고릅니다."],["그대로 둘 것","셋 이상 적습니다."],["가설","'(  )를 바꾸면 (  )이 줄 것이다. 왜냐하면 (  ).'"],["횟수","연습 3번, 본 시험 30번에 걸릴 시간을 어림합니다."],["서로 시험하기","짝 모둠이 우리 기준만 읽고 같은 판정을 하는지 봅니다."]],"ok":"다른 모둠이 우리 기준만 보고 같은 장면에 같은 판정을 내린다.","no":"'잘 잡는다'는 '3초 동안 떨어지지 않는다'처럼 바꿉니다.","w":[["q","탐구 질문"],["t",["단계","성공으로 볼 장면"],["물기","옮기기","놓기"]],["q","바꿀 것 하나 / 그대로 둘 것 셋"],["q","가설"]],"a":{"t":"횟수의 힘","s":["기록 연습실의 '성공률 범위'에 2/3, 7/10, 21/30을 차례로 넣습니다.","범위의 폭이 어떻게 달라지는지 표로 적습니다.","우리 시험을 몇 번으로 할지 까닭과 함께 정합니다."]}},
+{"n":4,"m":0,"t":"전체 시스템 그리기","u":"mission","g":"칸, 도형, 명령, 승인, 구동의 역할을 나눠 흐름도로 그린다.","p":"전지 또는 A3, 붙임쪽지","h":[["AI는 판단만 한다","말 AI는 문장의 뜻, 사진 AI는 칸에 있는 도형을 맞힙니다. 서보 각도는 정하지 않습니다."],["마지막 결정은 사람이","길은 계산이 정하고, 움직이기 전에는 사람이 화면을 보고 승인합니다."],["답이 왔다고 잡은 것은 아니다","아두이노가 '도착'이라고 답해도 물체를 잡았는지는 눈으로 봅니다."]],"s":[["역할 일곱 개 쓰기","사람의 말, 말 AI, 카메라, 사진 AI, 확인·승인, 아두이노, 로봇팔을 쪽지에 씁니다."],["잇기","말과 카메라에서 시작해 '확인·승인'에서 만나게 합니다."],["화살표에 쓰기","문장, 사진, 뜻, 도형 이름, 각도처럼 오가는 것을 적습니다."],["칸과 도형 나누기","A·B·C는 자리, 동그라미·세모·십자는 물건입니다."],["멈출 곳 표시","도형이 없을 때, 두 개일 때, 말이 모호할 때 어디서 멈출지 빨간 점을 찍습니다."],["모호한 명령","연습실에 '아무거나 집어 줘'를 넣고 답을 적습니다."],["쪽지 하나 빼기","'확인·승인'을 빼면 무슨 일이 생길지 말합니다."],["사진 남기기","흐름도를 찍어 보관합니다."]],"ok":"'사람 승인'이 없으면 왜 위험한지 예를 든다.","no":"역할마다 '받는 것 / 내보내는 것'을 한 줄씩 적습니다.","w":[["t",["역할","받는 것","내보내는 것"],["말 AI","사진 AI","확인·승인","아두이노"]],["q","로봇이 멈추고 되물어야 하는 경우와 까닭"]],"a":{"t":"고장 나면 어떻게 될까","s":["역할 일곱 개에서 하나씩 고장 났다고 생각하고 결과를 적습니다.","그중 가장 위험한 고장을 고르고, 미리 알아챌 방법을 씁니다."]}},
+{"n":5,"m":1,"t":"도면에서 부품 읽기","u":"pad","g":"부품의 역할을 나누고 바꿀 곳과 지킬 곳을 가른다.","p":"3D 파일 묶음(드라이브), 큐라","h":[["STL은 출력용, CAD는 수정용","STL은 겉모양을 삼각형으로 나눈 파일이라 치수를 고치기 어렵습니다."],["나란한 막대가 집게를 수평으로 지킨다","위팔과 아래팔이 움직여도 집게가 기울지 않는 까닭입니다."],["우리는 집게 끝만 바꾼다","팔 전체는 그대로 두고 닿는 면 하나만 고칩니다."]],"s":[["파일 열기","드라이브의 '패드_기준_평면.stl'을 큐라에 넣습니다."],["돌려 보기","위, 앞, 옆에서 보고 가로·세로·두께를 적습니다."],["V홈 열기","'패드_V홈_150도_2mm.stl'을 나란히 놓고 다른 곳을 찾습니다."],["구멍의 역할","길쭉한 구멍이 왜 필요한지 생각합니다."],["로봇팔 부품 보기","원작 사진에서 돌리기, 버티기, 밀기, 수평 지키기, 물기를 찾습니다."],["이름의 숫자","link135, link147의 숫자는 구멍 사이 거리(mm)입니다."],["지킬 곳, 바꿀 곳","집게에 붙는 면과 구멍은 지키고, 도형에 닿는 면은 바꿉니다."],["만든 사람 적기","로봇팔 원작은 daGHIZmo, CC BY-NC. 수업에는 쓰고 팔지 않습니다."]],"ok":"나란한 막대가 없으면 집게가 어떻게 될지 말한다.","no":"큐라가 없으면 윈도우 '3D 뷰어'로 STL을 봅니다.","w":[["t",["부품","하는 일","바꿔도 되나"],["위팔","나란한 막대","집게 패드","서보 톱니"]],["q","두 패드에서 같은 곳 / 다른 곳"]],"a":{"t":"나란한 막대 증명하기","s":["종이 띠 네 개로 평행사변형을 만들고 각도를 바꿔 봅니다.","마주 보는 두 변이 늘 나란한 까닭을 씁니다.","한 막대가 3mm 짧으면 집게가 몇 도쯤 기울지 어림합니다(막대 사이 30mm로 봅니다)."]}},
+{"n":6,"m":1,"t":"3D프린터로 도형과 보관함 뽑기","u":"pad","g":"출력 설정 하나를 까닭을 들어 정하고 출력물을 판정한다.","p":"PLA, 큐라, 도형·보관함·다리 STL, 미리 뽑은 한 벌, 캘리퍼스","h":[["슬라이서는 모양을 층으로 썬다","층 높이 0.2mm면 10mm 부품은 50층입니다."],["속, 벽, 받침부터","속 20~30%, 벽 세 겹이면 충분합니다. 공중에 뜬 곳에만 받침을 켭니다."],["첫 층이 반을 좌우한다","넓은 면을 아래로 놓고 첫 층은 끝까지 지켜봅니다."]],"s":[["파일 넣기","'도형_받침기둥.stl'을 원판이 바닥으로 가게 놓습니다."],["기본 설정","층 0.2mm, 벽 3겹, 속 20%. 받침은 끕니다."],["온도","필라멘트 통의 권장 온도를 따릅니다."],["시간과 무게 적기","'슬라이스'를 누르고 예상 시간과 g을 적습니다."],["속 채움 바꿔 보기","20%를 40%로 바꾸면 무게가 얼마나 늘까요?"],["첫 층 보기","들뜨면 바로 멈춥니다. 노즐과 베드는 만지지 않습니다."],["치수 재기","식은 뒤 기둥 지름을 세 번 재어 평균을 냅니다."],["판정","사용, 다듬기, 다시 뽑기 중 하나로 정합니다."]],"ok":"도형 세 개가 흔들리지 않고 서고 기둥 지름이 서로 비슷하다.","no":"모서리가 들리면 베드를 닦고 브림을 켭니다. 실처럼 늘어지면 노즐을 5℃ 낮춥니다.","w":[["t",["설정","값","예상 시간","예상 무게"],["속 20%","속 40%"]],["t",["잰 곳","1회","2회","3회","평균","도면과 차이"],["기둥 지름(도면 22mm)","원판 지름(도면 36mm)"]]],"a":{"t":"무게로 속 채움 확인하기","s":["도형_받침기둥의 부피로 계산한 꽉 찬 무게는 약 14.3g입니다.","저울로 잰 무게를 14.3으로 나눠 봅니다.","속 20%인데 왜 20%보다 무거운지 설명합니다."]}},
+{"n":7,"m":1,"t":"조립 상태 점검하기","u":"arm","g":"유격, 걸림, 배선 여유, 집게를 점검하고 고칠 점을 적는다.","p":"전원을 뺀 로봇팔, 점검표, 손전등","h":[["관절은 꽉 조이면 안 된다","끝까지 조인 다음 조금 풉니다. 흔들림 없이 부드러워야 합니다."],["작은 틈이 손끝에서 커진다","몸통이 1° 흔들리면 275mm 앞의 집게는 옆으로 약 4.8mm 움직입니다."],["집게는 떼었다 붙일 수 있다","그래서 패드만 바꿔 견줄 수 있습니다."]],"s":[["전원 빼기","멀티탭을 끄고 USB도 뽑습니다. 팔을 한 손으로 받칩니다."],["밑받침","책상에 고정됐는지 밀어 봅니다."],["몸 돌리기","천천히 돌려 걸리는 곳을 느낍니다."],["어깨와 팔꿈치","위아래로 움직여 뻑뻑한 곳과 헐거운 곳을 찾습니다."],["집게 수평","팔을 움직여도 집게가 기울지 않는지 봅니다."],["배선 여유","끝까지 돌려도 선이 당겨지지 않는지 봅니다."],["집게","손가락이 부딪히지 않고 벌어지는지 봅니다."],["기록","이상 없음, 조정 필요, 사용 금지 중 하나로 적고 확인받습니다."]],"ok":"다른 모둠이 같은 점검표로 점검해도 결과가 같다.","no":"서보가 버티면 억지로 돌리지 말고 선생님께 말합니다.","w":[["t",["점검할 곳","상태","고칠 점"],["밑받침","몸 돌기","어깨","팔꿈치","집게 수평","배선","집게"]]],"a":{"t":"1도는 몇 mm일까","s":["연습실에서 집는 자리로 간 뒤 몸통, 어깨, 팔꿈치를 1°씩 바꿔 손끝 변화를 적습니다.","어느 관절의 틈을 먼저 줄여야 할지 정합니다.","심화 3 노트북의 값과 견줍니다."]}},
+{"n":8,"m":1,"t":"집게와 도형 재기","u":"pad","g":"집게 폭, 도형 폭, 닿는 면을 재고 실패를 예측한다.","p":"캘리퍼스, 저울, 수성펜, 도형 3개","h":[["벌린 폭은 넉넉해야 한다","(벌린 폭 − 지나갈 모양판 폭) ÷ 2가 한쪽 여유입니다. 여유는 위치 오차보다 커야 합니다."],["마찰이 물체를 붙든다","양쪽 마찰력의 합이 무게보다 커야 미끄러지지 않습니다."],["닿는 모양도 중요하다","평평한 면은 둥근 기둥에 선 하나로 닿고, 맞는 V홈은 선 두 개로 닿습니다."]],"s":[["0점 확인","캘리퍼스를 닫았을 때 0인지 봅니다."],["집게 최대 폭","활짝 벌린 안쪽 폭을 세 번 잽니다."],["도형 폭","기둥 지름과 모양판 폭을 세 번씩 잽니다."],["무게","도형을 저울에 답니다. 목표는 10g 안팎입니다."],["닿는 면 찍기","기둥에 수성펜을 칠하고 물었다 놓습니다."],["자국 그리기","선인지, 면인지, 점인지 그립니다."],["여유 계산","(집게 폭 − 모양판 폭) ÷ 2."],["예측","'닿는 면이 (  )이라서 (  )할 때 미끄러질 것이다.'"]],"ok":"한쪽 여유를 mm로 말하고 닿은 자국을 그림으로 보여 준다.","no":"값이 들쭉날쭉하면 같은 사람이 직각으로 세 번 잽니다.","w":[["t",["잰 곳","1회","2회","3회","평균"],["집게 최대 폭","기둥 지름","모양판 폭","도형 무게(g)","집게 구멍 사이"]],["q","한쪽 여유 계산과 닿은 자국 그림"],["q","미끄러짐 예측"]],"a":{"t":"얼마나 세게 물어야 할까","s":["도형 10g의 무게는 약 0.098N입니다.","마찰계수가 0.3이면 한쪽에서 몇 N으로 물어야 하는지 2×0.3×힘 ≥ 0.098로 셈합니다.","실제로는 왜 더 세게 물어야 하는지 두 가지를 씁니다."]}},
+{"n":9,"m":2,"t":"서보의 기준 각도와 안전","u":"arm","g":"움직여도 되는 곳과 멈출 때를 알고 전원을 끌 수 있다.","p":"안전선 테이프, 스위치 멀티탭, 점검을 마친 로봇팔","h":[["서보는 각도를 지키는 모터","1초에 50번 오는 짧은 전기 신호의 길이로 각도를 알아듣습니다."],["기준 각도에서 조립한다","1·2·3번은 90°, 4번은 120°로 돌려 놓고 끼웁니다."],["화면 정지는 비상 정지가 아니다","화면의 멈춤은 신호만 멈춥니다. 위험하면 멀티탭을 끕니다."]],"s":[["안전선","로봇 둘레 반지름 40cm에 테이프를 붙입니다."],["역할 정하기","조작, 스위치, 기록, 관찰. 스위치 담당은 손을 떼지 않습니다."],["전원 끄기 보기","선생님이 팔을 받치고 끄는 모습을 봅니다. 팔이 내려앉습니다."],["화면 연습","팔 연습실에서 '차례로 움직이기' 중에 스페이스로 멈춥니다."],["두 가지 정지","화면 정지와 멀티탭의 다른 점을 적습니다."],["위험 카드","연기, 끼임, 이상한 소리, 선 빠짐. 먼저 할 일을 고릅니다."],["범위 적기","관절마다 갈 수 있는 범위를 화면에서 읽습니다."],["통과 확인","'멈춤 → 멀티탭 → 물러서기 → 알리기'를 해 보입니다."]],"ok":"신호가 떨어지면 2초 안에 스위치를 끄고 알린다.","no":"실물이 없으면 화면으로 하고 기록에 '화면'이라고 적습니다.","w":[["t",["상황","먼저 할 일","까닭"],["타는 냄새","손가락 끼임","계속 윙윙거림","선이 빠짐"]],["q","화면 정지와 멀티탭 스위치의 다른 점"]],"a":{"t":"신호 길이로 각도 읽기","s":["이 수업의 프로그램은 0°를 0.544ms, 180°를 2.400ms로 보냅니다.","90°와 120°의 신호 길이를 셈합니다.","신호 길이가 1.0ms면 몇 도인지 거꾸로 셈합니다."]}},
+{"n":10,"m":2,"t":"컴퓨터와 아두이노의 대화","u":"board","g":"명령과 응답을 읽고 '통신 성공'과 '실제 동작'을 나눠 말한다.","p":"우노 R3, 데이터 케이블, 크롬이나 엣지, 서보 전원은 끔","h":[["직렬 통신은 한 글자씩 보내는 전화","두 쪽의 속도(115200)가 같아야 알아듣습니다."],["답이 왔다고 움직인 것은 아니다","서보 전원이 꺼져 있어도 아두이노는 '도착'이라고 답합니다."],["약속한 말만 알아듣는다","HELLO, ON, GO, STOP, OFF, ? 여섯 가지입니다."]],"s":[["서보 전원 끄기","스위치 담당이 소리 내어 확인합니다."],["프로그램 올리기","아두이노 IDE에서 robot_arm_d4d7.ino를 열고 보드와 포트를 골라 업로드합니다."],["시리얼 모니터","속도 115200, 줄 끝은 '새 줄'로 맞춥니다. RA32 1이 나옵니다."],["ON 보내기","ON 90 85 115 120을 보내고 답을 적습니다."],["GO 보내기","GO 100 85 115 120을 보내고, 바로 이어서 ?를 몇 번 보냅니다."],["틀린 말 보내기","GO 300 90 90 90과 GO 90 90을 보내고 답을 적습니다."],["모니터 닫고 연결","보드 연습실에서 '보드 연결'을 눌러 포트를 고릅니다."],["뜻 쓰기","'답이 왔다 = (  ), 팔이 움직였다 = (  )'."]],"ok":"ERR로 시작하는 답 두 가지의 뜻을 말한다.","no":"포트가 안 보이면 데이터 케이블, CH340 드라이버, 다른 프로그램 순서로 확인합니다.","w":[["t",["보낸 말","받은 답","뜻"],["HELLO","ON 90 85 115 120","GO 100 85 115 120","GO 300 90 90 90","GO 90 90"]],["q","서보 전원이 꺼졌는데 'AT'이 왔다. 무엇이 성공했고 무엇은 아직 모르나?"]],"a":{"t":"프로그램 읽기","s":["코드에서 범위를 검사하는 곳(four 함수)을 찾습니다.","PC가 1.5초 조용하면 멈추는 줄을 찾고, 왜 필요한지 씁니다.","LOW_DEG나 HIGH_DEG를 넓히면 무엇이 위험해지는지 씁니다."]}},
+{"n":11,"m":2,"t":"관절을 하나씩, 조금씩","u":"board","g":"네 관절을 하나씩 움직이고 방향과 정지를 확인한다.","p":"점검을 마친 로봇팔, 안전선","h":[["한 번에 하나, 조금씩","여럿을 함께 움직이면 무엇이 잘못됐는지 모릅니다."],["화면과 실물의 방향을 맞춘다","반대로 가는 관절은 '거꾸로'를 켜서 바로잡습니다."],["사람은 느리지만 상황을 본다","소리를 듣고 바로 멈출 수 있습니다. 자동과 견줄 기준입니다."]],"s":[["자리 잡기","조작은 안전선 밖, 스위치 담당은 멀티탭 앞."],["자세 놓기","전원을 끈 채 위팔은 곧게, 아래팔은 앞으로 둡니다."],["보드 연결","USB를 먼저 연결하고 '보드 연결'을 누릅니다."],["서보 켜기","손을 떼고 멀티탭을 켠 다음 '서보 켜기'를 누릅니다."],["1번 몸","+5, −5를 눌러 화면과 같은 쪽인지 봅니다."],["2번 어깨, 3번 팔꿈치","같은 방법으로 봅니다. 막대 사이에 손을 넣지 않습니다."],["4번 집게","벌리기와 오므리기. 윙윙거리면 조금 벌립니다."],["거꾸로 바로잡기","반대로 가는 관절만 '거꾸로'를 켭니다."]],"ok":"친구가 말한 관절을 골라 화면과 같은 쪽으로 움직인다.","no":"안 움직이면 서보 전원 → 공통 GND → 신호선(D4~D7) 순서로 봅니다. 전원을 끄고 만집니다.","w":[["t",["관절","화면과 같은 방향?","거꾸로 켬?","이상한 점"],["1 몸","2 어깨","3 팔꿈치","4 집게"]]],"a":{"t":"0점 맞추기","s":["기준 자세(위팔 90°, 아래팔 30° 아래)로 보냅니다.","삼각자와 각도계로 실제 각도를 재고 차이를 '0점'에 넣습니다.","다시 보내 차이가 1° 안인지 확인합니다."]}},
+{"n":12,"m":2,"t":"손으로 하기와 자동으로 하기","u":"arm","g":"수동과 자동을 같은 조건에서 견줘 장단점을 말한다.","p":"초시계, 도형 1개","h":[["자동화는 기억한 자세를 차례로 도는 것","위에서 기다리기 → 내려가기 → 물기 → 들기 → 옮기기 → 놓기."],["자동이라고 똑똑한 것은 아니다","도형이 옆으로 밀려 있어도 같은 자리로 갑니다."],["조건이 같아야 견줄 수 있다","시간, 성공, 사람이 손댄 횟수를 함께 적습니다."]],"s":[["손으로 세 번","슬라이더만 써서 B칸에서 보관함까지 옮기고 시간을 잽니다."],["위에서 기다리기 기억","B칸 위로 간 뒤 '자세 기억'을 누릅니다."],["내려가서 물기","집는 높이까지 내려가 기억, 집게를 오므려 또 기억합니다."],["들고 옮기기","위로 올려 기억, 보관함 위로 돌려 기억합니다."],["놓기","내려가서 벌리고 기억합니다."],["차례로 움직이기","눌러서 부딪히는 곳이 없는지 봅니다."],["자동으로 세 번","같은 조건으로 시간과 성공을 적습니다."],["도형 옮겨 놓기","합치기 연습실에서 어긋나게를 켜고 결과를 적습니다."]],"ok":"'자동은 (  )가 좋고 (  )에 약하다'를 숫자로 말한다.","no":"부딪히면 '위에서 기다리기'를 더 높게 기억시킵니다.","w":[["t",["방식","1회 시간","2회","3회","성공","손댄 횟수"],["손으로","자동"]],["q","도형이 밀려 있을 때 자동은 어떻게 되었나?"]],"a":{"t":"가장 짧은 길이 가장 좋을까","s":["들어 올리지 않고 바로 옆으로 가는 동작을 화면에서만 만들어 봅니다.","무엇과 부딪힐 수 있는지 높이를 들어 씁니다.","안전하면서 빠른 자세 차례를 제안합니다."]}},
+{"n":13,"m":3,"t":"지금 실력은 몇 점일까: 기준 실험","u":"record","g":"같은 조건으로 반복 시험하고 실패를 나눠 기록한다.","p":"도형, 자리 종이, 촬영용 휴대폰","h":[["기준이 있어야 좋아졌다고 말한다","고치기 전 성공률이 31차시의 출발점입니다."],["여러 번 해야 운을 걷어 낸다","10번 모두 성공해도 진짜 성공률은 72%쯤보다 높다고만 말할 수 있습니다."],["실패에는 이름을 붙인다","이름이 같아야 세어 볼 수 있습니다."]],"s":[["조건 적기","도형, 칸, 벌린 각도, 문 각도, 조명, 패드를 적습니다."],["자리 맞추기","자리 종이의 원에 도형을 맞춥니다."],["역할 나누기","놓기, 실행, 판정, 기록. 다섯 번마다 바꿉니다."],["실행","보드 연습실의 'B칸 → 보관함'을 누릅니다."],["판정","물기, 옮기기, 놓기를 따로 ○×로 적습니다."],["실패 이름","영상을 되돌려 보고 하나를 고릅니다."],["10번 채우기","실패를 지우거나 다시 하지 않습니다."],["셈하기","기록 연습실에 넣고 성공률과 범위를 봅니다."]],"ok":"10줄이 모두 있고 지운 기록이 없다.","no":"매번 다른 까닭으로 실패하면 로봇 고정과 도형 자리를 먼저 봅니다.","w":[["t",["번호","물기","옮기기","놓기","실패 이름"],10],["q","성공률 (   )/10, 가장 많은 실패, 08차시 예측과 견주기"]],"a":{"t":"범위로 말하기","s":["우리 결과의 95% 범위를 기록 연습실에서 읽습니다.","'우리 로봇의 성공률은 (  )%다'를 범위로 고쳐 씁니다.","범위의 폭을 반으로 줄이려면 몇 번쯤 해야 할지 시험해 봅니다."]}},
+{"n":14,"m":3,"t":"사진 AI에게 무엇을 얼마나 보여 줄까","u":"photo","g":"갈래, 장수, 조건, 이름 규칙을 정해 수집 계획서를 쓴다.","p":"도형 3개, 고정 카메라","h":[["AI는 본 것만 안다","밝은 사진만 배우면 어두운 곳에서 틀립니다."],["사진은 세 묶음","배울 사진, 점검 사진, 시험 사진. 시험 사진은 20차시에 한 번만 엽니다."],["'아무것도 없음'도 가르친다","빈 칸을 모르면 빈 칸도 도형이라고 답합니다."]],"s":[["갈래","동그라미, 세모, 십자, 아무것도 없음."],["장수","배울 30장 이상, 점검 10장, 시험 10장씩."],["조건표","밝기 2, 방향 3, 위치 3을 섞습니다."],["카메라 고정","작업판 위 32cm에서 똑바로 아래를 봅니다."],["회차 나누기","배울 1·2회차, 점검 3회차, 시험 4회차."],["이름 규칙","세모_1회_밝음_07."],["애매한 사진","반 이상 가려지면 빼기처럼 미리 정합니다."],["서로 검토","계획서만 보고 찍을 수 있는지 봅니다."]],"ok":"네 갈래의 장수와 조건이 고르게 채워져 있다.","no":"장수가 부담되면 조건을 줄이지 말고 모둠끼리 나눠 찍습니다.","w":[["t",["갈래","배울(1·2회)","점검(3회)","시험(4회)"],["동그라미","세모","십자","아무것도 없음"]],["q","섞을 조건 / 애매한 사진의 기준"]],"a":{"t":"섞으면 생기는 문제","s":["연달아 찍은 거의 같은 사진을 배울 묶음과 시험 묶음에 나눠 넣으면 점수가 어떻게 될까요?","회차로 나누는 까닭을 '처음 보는 사진'이라는 말로 설명합니다."]}},
+{"n":15,"m":3,"t":"우리 손으로 사진 모으기","u":"photo","g":"계획대로 네 갈래 사진을 찍고 회차와 조건을 기록한다.","p":"고정 카메라, 도형, 조명","h":[["라벨은 사람이 붙이는 정답","라벨이 틀리면 AI는 틀린 것을 배웁니다."],["다양하게, 규칙 있게","도형은 돌리고 옮기되 카메라 높이는 그대로 둡니다."],["사람은 찍지 않는다","얼굴, 이름표, 손등의 글씨도 개인정보입니다."]],"s":[["사진 연습실 열기","'내 사진으로'를 고릅니다."],["카메라 켜기","허용을 누르고 칸 하나가 네모에 꽉 차게 맞춥니다."],["묶음 고르기","'배울 사진'을 고릅니다."],["1회차","갈래마다 15장. 도형을 조금씩 돌립니다."],["2회차","조명을 바꿔 다시 15장."],["빈 칸도","'아무것도 없음'을 똑같이 찍습니다."],["점검·시험 사진","쉬는 시간이나 다음 날 10장씩 따로 찍습니다."],["저장","'사진 묶음 저장'으로 파일을 내려받습니다."]],"ok":"갈래마다 30장 이상이고 기록표와 숫자가 같다.","no":"카메라가 안 켜지면 사진 파일을 끌어 넣거나 연습 사진을 씁니다.","w":[["t",["회차","조건","동그라미","세모","십자","없음"],["1회","2회","3회(점검)","4회(시험)"]],["q","사람이나 이름이 찍힌 사진이 있었나? 어떻게 했나?"]],"a":{"t":"몇 장이면 충분할까","s":["연습 사진으로 갈래마다 10장, 30장, 60장을 가르쳐 점검 점수를 적습니다.","장수와 점수의 그래프를 그립니다.","늘려도 더 좋아지지 않는 까닭을 조건과 이어 씁니다."]}},
+{"n":16,"m":3,"t":"나쁜 사진 골라내기","u":"photo","g":"빼기, 고치기, 두기를 까닭과 함께 정하고 장수를 맞춘다.","p":"15차시 사진","h":[["나쁜 것이 들어가면 나쁜 것이 나온다","흐린 사진, 틀린 라벨, 거의 같은 사진이 문제입니다."],["빼기만 하면 안 된다","어려운 사진을 모두 빼면 점수만 좋아 보입니다."],["장수를 맞춘다","한 갈래만 많으면 AI는 헷갈릴 때마다 그쪽으로 답합니다."]],"s":[["한눈에 보기","사진 연습실에서 묶음의 사진을 펼칩니다."],["흐림","1초 안에 모양을 모르면 표시합니다."],["라벨 오류","다른 갈래에 들어간 사진을 찾습니다."],["거의 같은 사진","한 장만 남깁니다."],["어려운 사진","조금 어둡거나 비스듬한 사진은 둡니다."],["장수 세기","정제 전과 후를 적습니다."],["더 찍기","가장 많은 갈래의 80%보다 적으면 채웁니다."],["까닭","뺀 사진 하나의 까닭을 씁니다."]],"ok":"갈래의 장수 차이가 20% 안이고 뺀 까닭이 있다.","no":"의견이 갈리면 14차시의 '애매한 사진 기준'으로 돌아갑니다.","w":[["t",["갈래","정제 전","뺀 장수","옮긴 장수","정제 후"],["동그라미","세모","십자","아무것도 없음"]],["q","뺀 사진 하나와 까닭 / 어렵지만 남긴 사진과 까닭"]],"a":{"t":"라벨을 일부러 틀리게","s":["연습 사진에서 '라벨 일부러 틀리기'를 20%로 두고 가르칩니다.","0%일 때와 점검 점수를 견줍니다.","어느 갈래가 가장 나빠졌는지, 왜 그런지 씁니다."]}},
+{"n":17,"m":4,"t":"첫 모델 v1 가르치기","u":"photo","g":"네 갈래 모델 v1을 가르치고 입력, 라벨, 출력을 말한다.","p":"정제한 배울 사진","h":[["AI는 숫자를 조금씩 고치며 배운다","틀린 만큼 안쪽 숫자를 고칩니다. 이 연습실의 모델은 숫자 약 13,000개를 고칩니다."],["에포크는 문제집을 푼 횟수","50에포크는 모든 사진을 50번 봤다는 뜻입니다."],["점수는 정답률이 아니다","'세모 0.93'은 다른 갈래보다 세모 쪽이라는 정도입니다."]],"s":[["묶음 확인","'배울 사진'에 갈래마다 30장이 있는지 봅니다."],["설정 적기","에포크 50, 배치 16, 학습률 0.001."],["예상하기","점검 40장 중 몇 장을 맞힐지 먼저 적습니다."],["가르치기","'가르치기'를 누르고 손실 선이 내려가는 것을 봅니다."],["배운 사진 점수","배운 사진에서 몇 %인지 적습니다."],["하나씩 보기","사진 한 장을 눌러 네 갈래의 점수를 읽습니다."],["v1 저장","'v1로 두기'를 누릅니다."],["기록","장수, 설정, 점수를 적습니다."]],"ok":"입력(사진), 라벨(정답), 출력(점수)을 실제 사진으로 가리킨다.","no":"모두 같은 답만 하면 갈래별 장수가 맞는지 봅니다.","w":[["t",["모델","배울 장수","에포크","배치","학습률","배운 사진 점수"],["v1"]],["q","점검 점수 예상과 그렇게 생각한 까닭"]],"a":{"t":"에포크를 바꾸면","s":["에포크를 5, 20, 50, 150으로 바꿔 배운 사진 점수와 점검 점수를 적습니다.","두 점수가 벌어지는 모습을 그래프로 그립니다.","심화 1 노트북에서 색을 그대로 둔 모델이 파란 세모를 어떻게 답하는지 확인합니다."]}},
+{"n":18,"m":4,"t":"무엇을 헷갈렸나: 혼동행렬","u":"photo","g":"점검 사진으로 혼동행렬을 만들고 틀린 사례를 찾는다.","p":"점검 사진 40장, v1","h":[["혼동행렬은 정답과 대답의 표","가로줄은 정답, 세로줄은 AI의 대답. 대각선이 맞힌 것입니다."],["정밀도와 재현율","정밀도는 'AI가 세모라고 한 것 중 진짜 세모', 재현율은 '진짜 세모 중 찾은 세모'입니다."],["더 위험한 실수가 있다","빈 칸을 세모라고 하면 허공을 집습니다. 세모를 못 찾으면 그냥 멈춥니다."]],"s":[["점검 사진 펼치기","시험 사진은 아직 열지 않습니다."],["나눠 맡기","한 사람이 갈래 하나, 10장을 맡습니다."],["대답 적기","사진을 눌러 가장 높은 갈래를 적습니다."],["표 채우기","정답 줄과 대답 칸이 만나는 곳에 셉니다. 합은 40입니다."],["화면과 견주기","'혼동행렬 보기'로 맞는지 확인합니다."],["정확도","(대각선 합) ÷ 40."],["재현율","갈래마다 (맞힌 수) ÷ 10. 가장 낮은 갈래를 찾습니다."],["가장 위험한 실수","한 칸에 동그라미를 치고 까닭을 씁니다."]],"ok":"표의 합이 40이고 틀린 사진을 짚을 수 있다.","no":"'정답은 ○, 대답은 □'라고 소리 내어 말하며 셉니다.","w":[["t",["정답＼대답","동그라미","세모","십자","없음","합"],["동그라미","세모","십자","아무것도 없음"]],["q","정확도 (   )/40, 가장 낮은 재현율, 가장 위험한 실수와 까닭"]],"a":{"t":"정확도의 함정","s":["100칸 중 95칸이 빈 칸인 작업대가 있습니다. 늘 '없음'이라고 답하는 AI의 정확도는?","이 AI의 세모 재현율은?","우리 로봇에는 어떤 점수를 먼저 봐야 하는지 씁니다."]}},
+{"n":19,"m":4,"t":"AI가 틀린 까닭 찾기","u":"photo","g":"틀린 사진의 원인 가설을 세우고 더 찍을 조건을 정한다.","p":"18차시 혼동행렬","h":[["범인 후보는 네 가지","조명, 각도, 가림, 라벨 실수."],["추리는 시험으로 확인한다","그 조건만 바꿔 다시 넣어 봅니다."],["무작정 늘리지 않는다","잘 맞히는 사진 100장보다 약한 조건 10장이 낫습니다."]],"s":[["한 장 고르기","가장 위험한 실수 사진을 고릅니다."],["나란히 놓기","맞힌 같은 갈래 사진과 견줍니다."],["다른 점 셋","밝기, 방향, 위치, 그림자를 봅니다."],["조건별로 세기","틀린 사진의 조건을 세어 막대로 그립니다."],["가설","'(  ) 때문에 (  )로 보았을 것이다.'"],["확인","그 조건의 사진 세 장을 더 넣어 봅니다."],["보강 계획","약한 조건으로 갈래마다 10장."],["넣기","'보강 사진 더하기'에서 조건을 고릅니다."]],"ok":"가설, 확인한 사진, 더 찍을 조건이 한 줄로 이어진다.","no":"원인이 안 보이면 라벨부터 다시 봅니다.","w":[["t",["조건","틀린 장수","전체 장수"],["밝음","어두움","비스듬","그림자"]],["q","원인 가설"],["q","확인한 방법과 결과 / 보강할 조건"]],"a":{"t":"보강할 조건을 잘못 고르면","s":["v1에 '밝음' 10장씩을 더한 모델과 '어두움' 10장씩을 더한 모델을 따로 만듭니다.","점검 점수를 견줍니다.","'데이터를 늘리면 좋아진다'는 말을 더 정확하게 고쳐 씁니다."]}},
+{"n":20,"m":4,"t":"두 번째 모델과 단 한 번의 시험","u":"photo","g":"v1과 v2를 견줘 고르고 시험 결과를 해석한다.","p":"보강 사진, 봉인한 시험 사진","h":[["공정하려면 하나만 바꾼다","설정은 그대로, 사진만 더해 v2를 만듭니다."],["고를 때는 점검 사진으로","시험 사진은 고른 다음에 엽니다."],["시험은 한 번만","낮게 나와도 그대로 적습니다."]],"s":[["보강 확인","배울 사진 + 보강 사진의 장수를 적습니다."],["같은 설정","50, 16, 0.001 그대로."],["v2 만들기","가르친 뒤 'v2로 두기'를 누릅니다."],["점검","같은 점검 40장으로 혼동행렬을 봅니다."],["나란히","정확도, 가장 낮은 재현율, 위험한 실수를 v1 옆에 적습니다."],["고르고 이름 적기","고른 까닭을 쓰고 모두 이름을 적습니다."],["봉투 열기","'시험 봉투 열기'를 누릅니다. 한 번만 열립니다."],["결론","'점검 (  ), 시험 (  ). 차이의 까닭은 (  ).'"]],"ok":"고른 까닭이 시험을 열기 전에 적혀 있다.","no":"v2가 더 나빠졌다면 그대로 적고 v1을 고릅니다.","w":[["t",["모델","장수","점검 정확도","가장 낮은 재현율","위험한 실수"],["v1","v2"]],["q","고른 모델과 까닭 (시험 전에 쓰기)"],["q","시험 결과와 해석"]],"a":{"t":"한 장의 무게","s":["40장 중 한 장은 몇 %포인트인지 셈합니다.","v1과 v2의 차이가 두 장이라면 무엇이라고 말해야 할까요?","시험 점수의 95% 범위를 기록 연습실에서 구합니다."]}},
+{"n":21,"m":5,"t":"로봇이 알아듣게 말의 뜻 정하기","u":"word","g":"허용할 뜻과 멈추거나 되물을 규칙을 표로 만든다.","p":"빈 카드 20장","h":[["사람 말은 여러 가지, 로봇 뜻은 몇 가지","'넣어 줘', '담아 줘', '치워 줘'는 모두 '보관함에 넣기'입니다."],["빈칸 채우기로 바꾼다","대상 = 세모, 할 일 = 보관함에 넣기."],["되묻는 것도 정답","추측해서 움직이는 것보다 안전합니다."]],"s":[["말 모으기","한 사람이 다섯 개씩 적습니다."],["네 상자","보관함에 넣기, 제자리로, 처음 자세로, 멈추기."],["나누기","애매하면 가운데 둡니다."],["대상 밑줄","도형을 가리키는 말에 밑줄을 긋습니다."],["빈칸 쓰기","'대상 = (  ), 할 일 = (  )'."],["되묻기 규칙","대상이 없거나 둘이면 되묻습니다. 두 가지를 더 찾습니다."],["멈춤 규칙","'멈춰', '잠깐', '움직이지 마'는 언제나 먼저입니다."],["서로 시험","짝 모둠의 카드로 시험하고 규칙 하나를 고칩니다."]],"ok":"다른 모둠이 규칙표만 보고 같은 답을 낸다.","no":"뜻이 자꾸 늘면 로봇이 할 수 있는 동작인지 먼저 봅니다.","w":[["t",["우리가 모은 말","대상","할 일"],8],["q","되물어야 하는 경우 세 가지"],["q","고친 규칙과 까닭"]],"a":{"t":"규칙의 순서","s":["규칙 네 개(멈춤, 부정, 대상 하나, AI의 해석)의 순서를 바꾸면 결과가 달라지는 말을 찾습니다.","'멈추지 마'는 어떻게 해야 할지 규칙을 제안합니다."]}},
+{"n":22,"m":5,"t":"말 AI 가르치기","u":"word","g":"네 뜻에 예문을 넣어 가르치고 기대한 답과 견준다.","p":"21차시 규칙표, 시험 문장 12개","h":[["글자 조각으로 뜻을 짐작한다","문장을 글자 1~3개로 잘라 세고, 뜻마다 자주 나오는 조각을 배웁니다."],["문법을 아는 것은 아니다","'넣어'와 '넣지 마'에는 둘 다 '넣'이 있습니다."],["배운 문장으로 시험하지 않는다","기본 예문 24개를 배운 대로 물으면 다 맞지만, 하나씩 빼고 물으면 절반쯤만 맞힙니다."]],"s":[["시험 문장 정하기","12문장을 먼저 정해 접어 둡니다. 예문으로 쓰지 않습니다."],["기본 예문 읽기","뜻마다 여섯 문장이 있습니다."],["규칙 끄기","말 연습실에서 '안전 규칙'을 끕니다. 오늘은 AI만 봅니다."],["시험 1","12문장을 넣고 기대 답과 견줍니다."],["예문 더하기","뜻마다 네 문장씩 똑같이 더합니다."],["가르치기","단추를 누르면 바로 다시 배웁니다."],["시험 2","같은 12문장을 다시 넣습니다."],["모두 적기","좋아진 것과 나빠진 것을 지우지 않고 적습니다."]],"ok":"12문장의 기대 답과 두 번의 결과가 표에 있다.","no":"모두 같은 답이면 뜻마다 예문 수를 맞춥니다.","w":[["t",["시험 문장","기대한 뜻","1차","2차"],12],["q","좋아진 문장과 나빠진 문장, 그렇게 생각하는 까닭"]],"a":{"t":"한 문장씩 빼고 시험하기","s":["심화 2 노트북에서 '배운 문장으로 시험'과 '한 문장씩 빼고 시험'을 견줍니다.","차이가 큰 까닭을 씁니다.","틀린 문장 하나를 맞히게 할 예문을 더하고 다시 봅니다."]}},
+{"n":23,"m":5,"t":"일부러 헷갈리게 말하기","u":"word","g":"예외 명령의 기대 답을 먼저 정하고 위험을 가려낸다.","p":"예외 명령 시험표 (실물 전원은 끔)","h":[["잘되는 말만 시험하면 안 된다","사람은 줄여 말하고, 말을 바꾸고, 하지 말라고도 합니다."],["부정은 특히 어렵다","규칙을 끄면 '세모를 보관함에 넣지 말아 줘'를 넣으라는 말로 읽습니다."],["안전한 실수와 위험한 실수","되묻는 것은 안전한 실수, 하지 말라는데 움직이는 것은 위험한 실수입니다."]],"s":[["전원 끄기","오늘은 화면으로만 합니다."],["기대 답 먼저","문장마다 실행, 되묻기, 멈춤 중 하나를 적습니다."],["규칙 끄고 시험","아홉 문장을 넣고 답을 적습니다."],["별표","위험한 실수에 별표를 칩니다."],["규칙 켜고 시험","같은 문장을 다시 넣습니다."],["견주기","위험한 실수가 몇 개 줄었는지 셉니다."],["뚫어 보기","규칙을 켜고도 위험한 실수가 나는 말을 찾습니다."],["막을 곳","규칙, 승인, 스위치 중 어디서 막을지 씁니다."]],"ok":"위험한 실수를 찾고 막을 단계를 말한다.","no":"모두 잘되면 더 짧게, 더 길게, 순서를 바꿔 봅니다.","w":[["t",["명령","기대 답","규칙 끔","규칙 켬"],["세모를 보관함에 넣어 줘","세모 집지 마","세모를 보관함에 넣지 말아 줘","세모 말고 십자를 옮겨 줘","아무거나 집어 줘","별 모양을 넣어 줘","그거 치워 줘","잠깐만","(우리가 만든 말)"]],["q","규칙을 켜고도 뚫린 말과 막을 방법"]],"a":{"t":"규칙의 빈틈","s":["'세모는 빼고 넣어 줘'를 시험합니다.","왜 규칙을 지나가는지 설명합니다.","규칙에 낱말 하나를 더하면 좋아지는 말과 오히려 막히는 말을 하나씩 찾습니다."]}},
+{"n":24,"m":5,"t":"카메라로 세 칸 읽기","u":"photo","g":"세 칸의 도형과 점수를 읽고 보류할 사례를 가려낸다.","p":"고정 카메라, 고른 모델, 도형 3개","h":[["큰 사진을 세 조각으로 자른다","A·B·C 칸만 잘라 AI에게 하나씩 묻습니다. 자르는 네모를 관심 영역(ROI)이라고 합니다."],["칸이 곧 위치다","B칸 조각이 세모면 '세모는 B칸'입니다."],["자신 없으면 보류","기준 점수는 시험해서 정합니다."]],"s":[["카메라 확인","높이 32cm와 바닥 테이프를 봅니다."],["칸 맞추기","사진 연습실의 '세 칸 읽기'에서 네모를 칸에 맞춥니다."],["빈 판","세 칸 모두 '아무것도 없음'인지 봅니다."],["하나 놓기","세모를 A, B, C로 옮겨 가며 적습니다."],["셋 놓기","자리를 바꿔 다섯 번 읽습니다. 모두 15칸입니다."],["흔들어 보기","불을 끄거나 도형을 반쯤 걸칩니다."],["기준 점수","맞은 점수와 틀린 점수를 견줘 정합니다."],["보류 규칙","같은 도형 둘, 낮은 점수, 손이 보임."]],"ok":"15칸 중 맞은 수와 기준 점수의 까닭을 말한다.","no":"한 칸만 틀리면 모델보다 네모 위치와 그림자를 먼저 봅니다.","w":[["t",["번호","A 정답/대답/점수","B 정답/대답/점수","C 정답/대답/점수"],5],["q","기준 점수 (     )로 정한 까닭"]],"a":{"t":"기준 점수 정하기","s":["점검 40장의 대답과 점수로 기준 0.5, 0.7, 0.9일 때 '보류한 수'와 '틀렸는데 실행한 수'를 셉니다.","기준을 올리면 얻는 것과 잃는 것을 씁니다.","우리 로봇의 기준을 정합니다."]}},
+{"n":25,"m":6,"t":"말과 사진 합치기 (화면에서만)","u":"mission","g":"말과 사진의 결과를 합쳐 실행, 보류, 정지를 정한다.","p":"서보 전원은 끔","h":[["말은 '무엇을', 사진은 '어디에'","둘을 합치면 'B칸 → 보관함'이 됩니다."],["맞지 않으면 멈춘다","판단은 실행, 보류, 정지 셋 중 하나입니다."],["화면에서 먼저","부딪혀도 부서지지 않는 곳에서 먼저 시험합니다."]],"s":[["화면인지 확인","보드 연결이 꺼져 있는지 봅니다."],["장면 1 정상","'세모를 보관함에 넣어 줘'."],["장면 2 없음","세모 칸을 비우고 같은 명령."],["장면 3 둘","세모를 두 칸에 둡니다."],["장면 4 모호","'저거 옮겨 줘'."],["장면 5 부정","'세모는 건드리지 마'."],["장면 6 낮은 점수","B칸 점수를 0.55로 낮춥니다."],["장면 7 멈춤","움직이는 도중 스페이스를 누릅니다."]],"ok":"일곱 장면의 판단과 까닭이 모두 '화면' 기록으로 있다.","no":"내 판단과 로봇의 판단이 다르면 지우지 말고 '다름'이라고 적습니다.","w":[["t",["장면","내 판단","로봇 판단","까닭"],["1 정상","2 없음","3 둘","4 모호","5 부정","6 낮은 점수","7 멈춤"]],["q","내 판단과 달랐던 장면과 생각"]],"a":{"t":"판단 순서 만들기","s":["멈춤, 부정, 대상 있음, 하나뿐, 점수 충분, 승인을 흐름도로 그립니다.","순서를 바꿨을 때 위험해지는 예를 하나 듭니다.","심화 2 노트북의 '검사' 함수에 '같은 도형이 두 칸에 있음' 검사를 더해 봅니다."]}},
+{"n":26,"m":6,"t":"승인하고 진짜로 움직이기","u":"board","g":"승인 전 확인 절차를 지켜 실물을 움직이고 정지한다.","p":"점검을 마친 로봇팔, 안전선, 도형","h":[["승인은 마지막 안전문","승인하기 전에는 모터가 움직이지 않아야 합니다."],["세 가지를 소리 내어","'세모, B칸, 보관함 맞습니까?'"],["멈춘 뒤에는 처음부터","정지 → 원인 확인 → 다시 승인."]],"s":[["역할 네 개","명령, 확인, 승인, 스위치. 한 번마다 바꿉니다."],["시작 점검","안전선, 도형, 선, 카메라를 20초 안에 봅니다."],["보드 연결과 켜기","서보를 켜고 '합치기'로 돌아옵니다."],["명령","'세모를 보관함에 넣어 줘'."],["계획 읽기","확인 담당이 물건, 자리, 목적지를 읽습니다."],["승인","모두 '맞아요'라고 하면 선생님 신호에 누릅니다."],["취소 연습","틀린 계획을 한 번 만들어 취소합니다."],["정지 연습","이동 중 한 번 멈추고 처음부터 다시 합니다."]],"ok":"계획을 읽지 않고 승인한 적이 한 번도 없다.","no":"계획과 다르게 가면 바로 끄고 0점, 작업판 170mm, 자리 순서로 봅니다.","w":[["t",["번호","명령","계획(무엇/어디/어디로)","승인·취소","결과"],5],["q","정지한 까닭과 다시 시작한 절차"]],"a":{"t":"승인 화면 다시 설계하기","s":["급한 사람이 읽지 않고 승인을 누르는 까닭을 세 가지 씁니다.","읽게 만드는 화면을 그립니다.","그 화면의 나쁜 점도 하나 씁니다."]}},
+{"n":27,"m":6,"t":"손, 자동 동작, AI 견주기","u":"record","g":"세 방식을 같은 조건으로 시험해 단계별로 기록한다.","p":"도형, 초시계","h":[["같은 일, 세 가지 방법","손으로 조종, 기억한 동작, 말로 시키기."],["성공을 세 단계로","판단이 맞았나, 잡았나, 제자리에 놓았나."],["차이가 작으면 결론도 조심","횟수를 꼭 함께 적습니다."]],"s":[["조건 잠그기","세모, B칸, 보관함, 기준 패드."],["순서 섞기","쪽지를 뽑아 순서를 정합니다."],["시간 기준","명령부터 도형을 놓을 때까지."],["손 조종 5회","단계별로 적습니다."],["자동 동작 5회","'B칸 → 보관함' 단추."],["말로 5회","계획 읽기와 승인도 시간에 넣습니다."],["사람 손 횟수","바로잡거나 멈춘 횟수를 셉니다."],["기록 연습실","방식 이름을 달리해 넣습니다."]],"ok":"15줄이 모두 있고 실패한 줄에 단계가 적혀 있다.","no":"시간이 모자라면 모둠마다 한 방식을 맡고 같은 로봇으로 합니다.","w":[["t",["번호","방식","판단","집기","놓기","시간(초)","손댄 횟수"],15],["q","가장 빠른 것 / 가장 많이 성공한 것 / 아직 말할 수 없는 것"]],"a":{"t":"일에 맞는 방식 고르기","s":["물건이 늘 같은 자리에 오는 공장, 물건이 섞여 오는 재활용장, 위험물 처리. 각각 어떤 방식이 맞을까요?","우리 기록의 숫자를 근거로 씁니다."]}},
+{"n":28,"m":6,"t":"기록에서 고칠 곳 하나 찾기","u":"record","g":"실패 기록과 치수를 이어 설계 가설 하나를 세운다.","p":"08·13·27차시 기록","h":[["가장 많이 실패한 단계부터","제일 긴 막대가 먼저 고칠 곳입니다."],["AI 문제인가, 기계 문제인가","칸을 잘못 짚으면 AI나 자리, 맞는 자리에서 미끄러지면 집게입니다."],["바꿀 것은 하나","닿는 면 하나만 고릅니다."]],"s":[["실패만 모으기","번호와 함께 적습니다."],["단계 붙이기","여섯 단계 중 하나로 나눕니다."],["막대 그리기","많은 것부터 왼쪽에. 기록 연습실의 그림과 견줍니다."],["영상 다시 보기","어디가 먼저 미끄러지는지 느리게 봅니다."],["08차시와 견주기","닿은 자국을 다시 봅니다."],["후보","평평한 면, V홈, 둥근 홈."],["하나 고르기","나머지는 그대로 둔다고 적습니다."],["가설 v2","03차시 계획서를 고쳐 씁니다."]],"ok":"가설에 실패 기록 번호와 치수가 함께 있다.","no":"실패가 거의 없으면 더 무겁거나 미끄러운 도형으로 약한 곳을 찾습니다.","w":[["t",["실패 단계","횟수","기록 번호"],["알아듣기","보기","다가가기","물기","옮기기","놓기"]],["q","'닿는 면을 (   )로 바꾸면 (   )이 줄어 성공이 늘 것이다.' 근거 번호와 치수:"]],"a":{"t":"다른 원인 지우기","s":["우리 가설 말고 가능한 원인 두 개를 씁니다.","그 원인이 아니라는 것을 확인할 작은 시험을 설계합니다."]}},
+{"n":29,"m":7,"t":"집게 패드 설계하기","u":"pad","g":"기준 패드에서 닿는 면 하나를 바꿔 치수와 까닭을 남긴다.","p":"08차시 치수표, PC","h":[["끼우는 곳은 지키고 닿는 곳만 바꾼다","구멍 자리와 두께는 그대로 둡니다."],["깊이와 각은 짝이 맞아야 한다","지름 22mm 기둥에 깊이 2mm면 150°, 3mm면 140°가 맞습니다. 2mm에 90°면 모서리에 걸립니다."],["3D프린터는 조금 다르게 나온다","볼트 구멍은 지름보다 0.2~0.4mm 크게 그립니다."]],"s":[["치수 넣기","패드 연습실에 기둥 지름과 두께를 넣습니다."],["90° 넣어 보기","깊이 2mm, 90°. 무엇이라고 나오나요?"],["각 바꾸기","'면에 닿음'이 나올 때까지 바꿉니다."],["두께 확인","가장 얇은 곳이 3mm 이상인지 봅니다."],["구멍 확인","08차시에 잰 구멍 사이와 견줍니다."],["파일 고르기","맞는 STL을 고르거나 심화 5 노트북으로 만듭니다."],["그림 남기기","바꾸기 전과 후를 그리고 치수를 적습니다."],["이름","'1모둠_V홈150_v1'."]],"ok":"기준과 다른 곳이 한 군데뿐이고 치수의 까닭을 말한다.","no":"맞는 값을 못 찾으면 깊이를 먼저 정하고 각을 10°씩 넓힙니다.","w":[["t",["값","기준","우리 설계","까닭"],["닿는 면 모양","깊이","벌어진 각","가장 얇은 곳","구멍 사이"]],["q","옆에서 본 그림(바꾸기 전 / 후)"]],"a":{"t":"내 치수로 STL 만들기","s":["심화 5 노트북에 직접 잰 값을 넣습니다.","'빈틈 없음: True'가 나오는지 봅니다.","기둥 지름이 18mm면 어떤 깊이와 각이 맞는지 찾고 까닭을 씁니다."]}},
+{"n":30,"m":7,"t":"뽑은 패드 검사하고 끼우기","u":"pad","g":"치수, 끼움, 걸림을 검사해 시험해도 되는지 정한다.","p":"출력한 패드, 캘리퍼스, 사포, M3 볼트","h":[["도면과 실물은 다르다","보통 0.1~0.3mm 차이가 납니다. 잰 값을 적습니다."],["층 방향이 세기를 정한다","층과 층 사이가 가장 약합니다."],["새 부품은 천천히","패드가 바뀌면 무는 폭도 달라집니다."]],"s":[["번호 쓰기","옆면에 모둠, 모양, 버전을 적습니다."],["눈으로 보기","갈라짐과 실밥을 다듬습니다. 두 패드를 똑같이 다듬습니다."],["치수","가로, 세로, 두께, 구멍 사이."],["전원 끄기","멀티탭을 끄고 집게를 받칩니다."],["끼우기","볼트를 조이고 흔들어 봅니다. 홈이 마주 보게 합니다."],["손으로 벌리기","부딪히는 곳이 없는지 봅니다."],["각도 다시","벌림과 물기를 1~2°씩 맞춥니다."],["승인","선생님과 세 번 벌리고 오므린 뒤 '사용 가능'."]],"ok":"패드 번호, 잰 치수, 새 각도가 한 줄에 있다.","no":"구멍이 안 맞으면 억지로 조이지 말고 드릴 날로 넓히거나 예비 패드를 쓰고 적습니다.","w":[["t",["잰 곳","설계값","실제 값","차이"],["가로","세로","두께","구멍 사이","홈 깊이"]],["t",["패드","벌린 각도","무는 각도","무는 폭","사용 가능?"],["기준","새 패드"]]],"a":{"t":"공정한 비교 만들기","s":["두 패드의 무는 '각도'를 같게 할지, 무는 '폭'을 같게 할지 정합니다.","그 까닭을 씁니다.","달라질 수밖에 없는 것을 한계로 적습니다."]}},
+{"n":31,"m":7,"t":"고치기 전과 후 견주기","u":"record","g":"같은 조건에서 전후를 견주고 실험의 한계를 말한다.","p":"기준·새 패드, 도형","h":[["패드만 다르게","AI는 쉬게 하고 기억한 동작으로만 시험합니다."],["번갈아 시험한다","몰아서 하면 서보가 뜨거워지는 영향이 섞입니다."],["세 번으로는 힌트만","1/3과 2/3의 차이는 우연일 수 있습니다."]],"s":[["조건 잠그기","도형, 칸, 동작, 무는 폭, 조명을 적습니다."],["연습 한 번","세지 않습니다."],["순서","기준-새것-새것-기준-기준-새것."],["시험과 판정","물기, 옮기기, 놓기를 ○×로."],["더 하기","시간이 남으면 같은 순서를 되풀이합니다."],["미끄러진 거리","성공해도 움직인 거리를 잽니다."],["반 자료 합치기","조건이 같은 모둠끼리만 합칩니다."],["결론","'(  )/(  )에서 (  )/(  )로. 그러나 (  ) 때문에 단정할 수 없다.'"]],"ok":"모든 시도가 있고 결론에 횟수와 한계가 들어 있다.","no":"패드를 바꿀 때 자리가 틀어지면 연습 한 번을 하고 셉니다.","w":[["t",["번호","패드","물기","옮기기","놓기","미끄러진 거리(mm)"],["1 기준","2 새것","3 새것","4 기준","5 기준","6 새것"]],["q","결론과 한계"]],"a":{"t":"우연일 확률","s":["기록 연습실의 '전후 견주기'에 반 전체 숫자를 넣고 p값을 읽습니다.","p값의 뜻을 한 문장으로 씁니다.","심화 4 노트북에서 몇 번을 해야 차이를 알아챌 수 있을지 찾습니다."]}},
+{"n":32,"m":7,"t":"보여 주고, 설명하고, 돌아보기","u":"record","g":"내 판단 하나를 근거와 함께 설명하고 다음 시험을 제안한다.","p":"비교표 한 장, 시연용 로봇","h":[["좋은 발표는 숫자 하나, 까닭 하나","'3번 중 1번에서 2번으로, 홈이 기둥을 두 줄로 잡아서'가 설득력이 있습니다."],["실패는 숨기지 않는다","까닭을 말하면 다음 사람이 이어 갈 수 있습니다."],["누가 책임질까","만든 사람, 승인한 사람, 규칙을 정한 사람을 함께 생각합니다."]],"s":[["근거 고르기","자랑스러운 기록과 아쉬운 기록 한 줄씩."],["비교표","첫 가설, 바꾼 것, 전후 숫자, 한계."],["시연 3분","명령 → 계획 읽기 → 승인 → 실행."],["질문 받기","'그 숫자는 몇 번 한 거예요?'를 꼭 묻습니다."],["개인 1분","'나는 (  )라고 판단했다. 근거는 (  )번 기록이다.'"],["바뀐 생각","01차시 가설을 꺼내 견줍니다."],["다음 시험","무엇을 몇 번 더 시험할지 적습니다."],["성찰","이 기술을 쓰고 싶은 곳과 쓰면 안 되는 곳."]],"ok":"모든 학생이 자기 판단과 기록 번호를 이어 말한다.","no":"긴장하면 카드를 읽거나 녹음해서 내도 됩니다.","w":[["t",["내용","우리 모둠"],["첫 가설(01차시)","바꾼 것","전 → 후 숫자","한계"]],["q","내가 내린 판단 하나와 근거 기록 번호"],["q","처음에는 (      ) 지금은 (      )"],["q","다음에 해 볼 시험"]],"a":{"t":"책임 나누기","s":["로봇이 '넣지 마'를 거꾸로 알아듣고 물건을 떨어뜨렸습니다.","만든 사람, 가르친 사람, 승인한 사람, 규칙을 정한 사람의 책임을 각각 한 문장으로 씁니다.","같은 일을 막을 방법을 기술과 사람 쪽에서 하나씩 제안합니다."]}}];
+/* 로봇팔 따라하기 · 화면 */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const KEY = "ra32", TEACHER = !!window.RA32_TEACHER;
+let S = { ck: {}, ws: {}, lv: "기초", poses: [], trials: [], cal: null, words: null, sealed: false, plan: [] };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { /* 저장이 막힌 브라우저 */ }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* 저장이 막혀도 수업은 계속 */ } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function note(title, html) { const d = $("#dlg"); d.innerHTML = `<h2 style="margin-top:0">${title}</h2>${html}<div class="row"><button class="go" id="dlgx">닫기</button></div>`; d.showModal(); $("#dlgx").onclick = () => d.close(); }
+function save(name, text, type = "text/plain") {
+  const u = URL.createObjectURL(new Blob([type === "text/csv" ? "\ufeff" + text : text], { type })), a = document.createElement("a");
+  a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  note("파일로 저장", `<p><b>${esc(name)}</b>을 내려받기 폴더에 저장했습니다. 내려받기가 막힌 화면이면 아래 글을 복사해 두세요.</p><textarea id="dlgt" rows="6" readonly>${esc(text.slice(0, 200000))}</textarea><div class="row"><button id="dlgc">복사</button></div>`);
+  $("#dlgc").onclick = async () => { try { await navigator.clipboard.writeText(text); $("#dlgc").textContent = "복사했어요"; } catch { $("#dlgt").select(); } };
+}
+const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+
+// ── 그림
+const COL = { 동그라미: "#d6483e", 세모: "#3a9658", 십자: "#3c68be" };
+function icon(k, x, y, r) {
+  const f = `fill="${COL[k] || "none"}"`;
+  if (k === "동그라미") return `<circle cx="${x}" cy="${y}" r="${r}" ${f}/>`;
+  if (k === "세모") return `<path d="M${x} ${y - r * 1.15}L${x + r * 1.05} ${y + r * .7}H${x - r * 1.05}Z" ${f}/>`;
+  if (k === "십자") { const a = r * .36; return `<path d="M${x - a} ${y - r}h${2 * a}v${r - a}h${r - a}v${2 * a}h${a - r}v${r - a}h${-2 * a}v${a - r}h${a - r}v${-2 * a}h${r - a}z" ${f}/>`; }
+  return "";
+}
+/** 옆에서 본 모습. things: 지금 몸이 향한 쪽에 놓인 도형, held: 물고 있는 도형 */
+function sideView(j, wide, { thing, held, h = 330 } = {}) {
+  const D = Math.PI / 180, L = Core.LEN, Y = z => 300 - z, s = [0, L.base], e = [s[0] + L.main * Math.cos(j.lift * D), s[1] + L.main * Math.sin(j.lift * D)];
+  const f = (j.lift + j.bend) * D, w = [e[0] + L.fore * Math.cos(f), e[1] + L.fore * Math.sin(f)], g = [w[0] + L.hand, w[1]];
+  const ln = (a, b, c, t) => `<line x1="${a[0]}" y1="${Y(a[1])}" x2="${b[0]}" y2="${Y(b[1])}" stroke="${c}" stroke-width="${t}" stroke-linecap="round"/>`;
+  const jo = p => `<circle cx="${p[0]}" cy="${Y(p[1])}" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
+  const tok = (k, x, z) => `<path d="M${x - 18} ${Y(z)}h36v-3h-36zM${x - 11} ${Y(z) - 3}h22v-22h-22z" fill="#8d9ca3"/><rect x="${x - 16}" y="${Y(z) - 28}" width="32" height="4" fill="${COL[k]}"/>`;
+  const c = wide / 2 * .55;
+  return `<svg viewBox="-95 -30 500 ${h}" role="img" aria-label="옆에서 본 로봇팔. 손끝 앞으로 ${g[0].toFixed(0)}, 높이 ${g[1].toFixed(0)}밀리미터">
+  <rect x="-95" y="300" width="500" height="6" fill="var(--ink)"/><rect x="170" y="${Y(60)}" width="210" height="5" fill="var(--hot)"/><path d="M182 ${Y(55)}v55M368 ${Y(55)}v55" stroke="var(--hot)" stroke-width="7"/>
+  <text x="275" y="${Y(54)}" font-size="13" fill="var(--dim)" text-anchor="middle" dy="18">작업판 60mm</text>
+  <path d="M-52 300l8-34h88l8 34z" fill="var(--ink)"/><rect x="-27" y="${Y(100)}" width="54" height="70" rx="8" fill="var(--key)"/>
+  ${thing ? tok(thing, Core.REACH, 60) : ""}${ln([s[0] - 22, s[1] + 14], [e[0] - 22, e[1] + 14], "var(--dim)", 4)}${ln([e[0], e[1] + 18], [w[0], w[1] + 18], "var(--dim)", 4)}
+  ${ln(s, e, "var(--key)", 20)}${ln(e, w, "var(--key)", 16)}${ln(w, [g[0] - 20, g[1]], "var(--ink)", 10)}
+  ${held ? tok(held, g[0], g[1] - 12) : ""}
+  <path d="M${g[0] - 24} ${Y(g[1]) - c - 4}L${g[0] + 14} ${Y(g[1]) - c * .5 - 3}M${g[0] - 24} ${Y(g[1]) + c + 4}L${g[0] + 14} ${Y(g[1]) + c * .5 + 3}" stroke="var(--hot)" stroke-width="7" stroke-linecap="round"/>
+  ${jo(s)}${jo(e)}${jo(w)}</svg>`;
+}
+/** 위에서 본 모습: 로봇이 아래, 앞이 위. cells {A:..}, bin [..] */
+function topView(j, { cells = {}, bin = [], held, off = 0 } = {}) {
+  const D = Math.PI / 180, p = Core.forward(j), P = (r, t) => [r * Math.sin(t * D), -r * Math.cos(t * D)], g = P(p.r, j.turn + off), R = Core.REACH;
+  const cell = n => { const [x, y] = P(R, Core.SLOTS[n]), b = n === "보관함", w = b ? 33 : 23; return `<g transform="rotate(${Core.SLOTS[n]} ${x} ${y})"><rect x="${x - w}" y="${y - w}" width="${2 * w}" height="${2 * w}" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y - w - 7}" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">${n}</text></g>${b ? bin.map((k, i) => icon(k, x - 14 + (i % 2) * 28, y - 12 + Math.floor(i / 2) * 26, 11)).join("") : icon(cells[n], x, y, 15)}`; };
+  return `<svg viewBox="-165 -350 330 385" role="img" aria-label="위에서 본 작업판"><rect x="-148" y="-380" width="296" height="210" rx="6" fill="var(--soft)" stroke="var(--line)"/>${["A", "B", "C", "보관함"].map(cell).join("")}
+  <circle r="32" fill="var(--ink)"/><line x1="0" y1="0" x2="${g[0] * .9}" y2="${g[1] * .9}" stroke="var(--key)" stroke-width="13" stroke-linecap="round" opacity=".8"/><circle r="11" fill="var(--bg)"/>${held ? icon(held, g[0], g[1], 15) : ""}<circle cx="${g[0]}" cy="${g[1]}" r="20" fill="none" stroke="var(--hot)" stroke-width="5"/></svg>`;
+}
+
+// ── 보드: 웹 시리얼로 robot_arm_d4d7.ino와 대화
+const CAL0 = { trim: [0, 0, 0], flip: [false, false, false], open: 120, hold: 84, adj: {} };
+const cal = () => S.cal || (S.cal = structuredClone(CAL0));
+const Board = {
+  port: null, w: null, ready: false, on: false, log: [], waiters: [],
+  put(t) { this.log.push(t); this.log = this.log.slice(-60); const b = $("#blog"); if (b) { b.textContent = this.log.join("\n"); b.scrollTop = 1e6; } },
+  async open(port) {
+    this.port = port || await navigator.serial.requestPort(); await this.port.open({ baudRate: 115200 });
+    this.w = this.port.writable.getWriter(); this.read(); await wait(1800);          // 우노는 연결할 때 다시 켜진다
+    this.ready = (await this.ask("HELLO", /^RA32 1/, 2000)) !== null;
+    if (!this.ready) { await this.close(); throw Error("이 수업의 프로그램이 답하지 않아요. robot_arm_d4d7.ino를 올렸는지 보세요."); }
+  },
+  async read() {
+    const dec = new TextDecoder(); let buf = "";
+    try { const r = this.reader = this.port.readable.getReader(); for (;;) { const { value, done } = await r.read(); if (done) break; buf += dec.decode(value, { stream: true }); let i; while ((i = buf.indexOf("\n")) >= 0) { const l = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (l) this.heard(l); } } } catch { /* 선이 빠짐 */ }
+    if (this.port) { this.put("연결이 끊겼어요"); this.ready = this.on = false; this.port = null; this.waiters.splice(0).forEach(q => q.f(null)); route(); }
+  },
+  heard(l) { if (!l.startsWith("POS")) this.put("← " + l); this.waiters = this.waiters.filter(q => !(q.re.test(l) && (q.f(l), true))); },
+  async send(t, quiet) { if (!this.w) return; if (!quiet) this.put("→ " + t); await this.w.write(new TextEncoder().encode(t + "\n")); },
+  ask(t, re, ms = 1000) { return new Promise(f => { const q = { re, f: v => { clearTimeout(k); f(v); } }, k = setTimeout(() => { this.waiters = this.waiters.filter(x => x !== q); f(null); }, ms); this.waiters.push(q); this.send(t).catch(() => q.f(null)); }); },
+  async close() { const p = this.port; this.port = null; this.ready = this.on = false; try { await this.reader?.cancel(); this.reader?.releaseLock(); this.w?.releaseLock(); await p?.close(); } catch { /* 이미 빠짐 */ } this.w = null; },
+  real(s) { const c = cal(); return s.map((v, k) => Math.round(k < 3 ? (c.flip[k] ? 180 - v : v) + c.trim[k] : v)); },
+  /** 도착하면 true, 멈추거나 끊기면 false. 움직이는 동안 계속 말을 걸어 준다 */
+  async go(s) {
+    const r = this.real(s), beat = setInterval(() => this.send("?", true).catch(() => {}), 400);
+    try { const a = await this.ask("GO " + r.join(" "), /^(OK GO|ERR)/, 1500); if (!a || a.startsWith("ERR")) return false; const b = await new Promise(f => { const q = { re: /^(AT|STOPPED)/, f: v => { clearTimeout(k); f(v); } }, k = setTimeout(() => f(null), 9000); this.waiters.push(q); }); return !!b && b.startsWith("AT"); } finally { clearInterval(beat); }
+  },
+};
+
+// ── 지금 자세와 움직이기
+const Arm = {
+  s: [...Core.toServo(Core.HOME), 120], busy: false, halt: false, paint: () => {},
+  get j() { return Core.fromServo(this.s); }, get wide() { return Core.wideOf(this.s[3]); },
+  async to(t, pace = 110) {
+    if (this.halt) return false;
+    const w = Core.why(Core.fromServo(t)); if (w) { say(w, true); return false; }
+    const real = Board.on ? Board.go(t) : null;
+    const a = [...this.s], far = Math.max(...a.map((v, i) => Math.abs(v - t[i]))), ms = Math.max(160, far / (Board.on ? 50 : pace) * 1000), t0 = performance.now();
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches || Board.on) for (;;) { const k = Math.min(1, (performance.now() - t0) / ms); this.s = a.map((v, i) => v + (t[i] - v) * k); this.paint(); if (this.halt) return false; if (k >= 1) break; await new Promise(r => setTimeout(r, 16)); }
+    this.s = [...t]; this.paint(); if (real && !(await real)) { say("보드가 끝까지 가지 못했어요. 멈추고 확인하세요.", true); this.halt = true; return false; }
+    return !this.halt;
+  },
+  stop() { this.halt = true; if (Board.on) Board.send("STOP").catch(() => {}); say("멈췄어요. 까닭을 확인하고 처음부터 다시 하세요.", true); },
+  async run(list, each) { if (this.busy) return false; this.busy = true; this.halt = false; let ok = true; try { for (const [n, s] of list) { say(n); if (!(await this.to(s))) { ok = false; break; } if (each && (await each(n)) === false) { ok = false; break; } } } finally { this.busy = false; } return ok; },
+};
+const say = (t, bad) => { const e = $("#msg"); if (e) { e.innerHTML = `<b>${bad ? "확인" : "지금"}</b> ${esc(t)}`; e.classList.toggle("bad", !!bad); } };
+addEventListener("keydown", e => { if (e.code === "Space" && Arm.busy && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); Arm.stop(); } });
+
+// ── 사진 AI
+const Photo = { mode: "연습", sets: null, net: null, v1: null, v2: null, show: "배울", res: null, view: null, loss: [], mine: { 배울: [], 점검: [], 시험: [] } };
+const CONDS = ["밝음", "어두움", "비스듬", "그림자"], rndSeed = { n: 1 };
+function make(conds, n, seed) { const r = Core.rng(seed), o = []; for (let y = 0; y < 4; y++) for (let i = 0; i < n; i++) { const c = conds[i % conds.length], img = Core.picture(y, c, r); o.push({ y, c, img, f: Core.feature(img) }); } return o; }
+function freshSets() { Photo.prac = { 배울: make(["밝음"], 30, 1), 점검: make(CONDS, 10, 1001), 시험: make(CONDS, 10, 2001) }; Photo.more = 0; Photo.net = Photo.v1 = Photo.v2 = Photo.res = null; Photo.opened = false; }
+const sets = () => { if (!Photo.prac) freshSets(); return Photo.mode === "연습" ? Photo.prac : Photo.mine; };
+function paintPic(cv, img) { cv.width = cv.height = img.size; cv.getContext("2d").putImageData(new ImageData(img.data, img.size), 0, 0); }
+function grab(src, x, y, s, S = 48) { const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(src, x, y, s, s, 0, 0, S, S); return { data: g.getImageData(0, 0, S, S).data, size: S }; }
+const readPic = img => { const p = Photo.net.run(Core.feature(img)), k = Core.argmax(p); return { name: Core.CLASSES[k], p: p[k] }; };
+
+// ── 화면들
+const TOOLS = { arm: "팔 연습실", photo: "사진 AI 연습실", word: "말 AI 연습실", mission: "합치기 연습실", record: "기록 연습실", pad: "패드 연습실", board: "보드 연습실" };
+const V = {};
+const head = (t, p) => `<h1>${t}</h1><p>${p}</p>`;
+const MSG = `<div class="say" id="msg" role="status" aria-live="polite"><b>지금</b> 준비됐어요.</div>`;
+
+V.home = m => {
+  const next = L.find(l => !l.s.every((_, i) => S.ck[`${l.n}-${i}`])) || L[31], all = L.filter(l => l.s.every((_, i) => S.ck[`${l.n}-${i}`])).length;
+  m.innerHTML = `<section class="hero"><div><h1>로봇팔 따라하기 32차시</h1><p>만들고, 가르치고, 시험하고, 고칩니다. 말로 시키면 보고 집어 옮기는 로봇팔을 이 페이지 하나로 끝까지 따라 할 수 있습니다.</p>
+  <div class="row"><a class="btn go" href="#lesson-${next.n}">${all ? "이어서" : "시작"}: ${next.n}차시</a><a class="btn" href="#make">로봇팔 만들기</a></div>
+  <div class="row" role="group" aria-label="단계"><button data-lv="기초" aria-pressed="${S.lv === "기초"}">기초</button><button data-lv="심화" aria-pressed="${S.lv === "심화"}">기초 + 심화</button></div><small>끝낸 차시 ${all} / 32${TEACHER ? " · 교사용 파일입니다. 정답이 보이니 학생에게는 학생용을 나눠 주세요." : ""}</small></div><div class="pic">${sideView({ turn: 0, lift: 62, bend: -98 }, 50, { thing: "세모" })}</div></section>
+  <h2>차시 고르기</h2><div class="mods">${MODS.map((n, i) => `<div><h3>${n}</h3>${L.filter(l => l.m === i).map(l => { const d = l.s.filter((_, k) => S.ck[`${l.n}-${k}`]).length; return `<a href="#lesson-${l.n}"><i>${l.n}</i><span>${l.t}</span><em>${d === 8 ? "끝" : d ? d + "/8" : ""}</em></a>`; }).join("")}</div>`).join("")}</div>
+  <h2>연습실 바로 가기</h2><div class="row">${Object.entries(TOOLS).map(([k, n]) => `<a class="btn" href="#${k}">${n}</a>`).join("")}</div>
+  <h2>내 기록</h2><p>체크와 활동지는 이 컴퓨터의 브라우저에만 저장됩니다. 공용 컴퓨터라면 수업이 끝날 때 파일로 저장하고 지우세요. 이름 대신 선생님이 준 번호를 쓰세요.</p><div class="row"><button id="exp">기록 저장</button><label class="btn">불러오기<input type="file" id="imp" accept=".json" hidden></label><button id="clr">이 컴퓨터에서 지우기</button></div>`;
+  $$("[data-lv]").forEach(b => b.onclick = () => { S.lv = b.dataset.lv; keep(); V.home(m); });
+  $("#exp").onclick = () => save("로봇팔_내기록.json", JSON.stringify(S));
+  $("#imp").onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); if (typeof d.ck !== "object" || typeof d.ws !== "object") throw 0; S = { ...S, ...d }; keep(); V.home(m); } catch { note("불러오지 못했어요", "<p>이 페이지에서 저장한 기록 파일인지 확인하세요.</p>"); } };
+  $("#clr").onclick = () => { note("기록을 지울까요?", `<p>체크와 활동지가 이 컴퓨터에서 사라집니다. 먼저 '기록 저장'을 했는지 확인하세요.</p><div class="row"><button class="stop" id="clr2">모두 지우기</button></div>`); $("#clr2").onclick = () => { try { localStorage.removeItem(KEY); } catch { /* 없음 */ } location.reload(); }; };
+};
+
+function sheet(l) {
+  return l.w.map((w, i) => {
+    const id = (r, c) => `w-${l.n}-${i}-${r}-${c}`;
+    if (w[0] === "q") return `<label>${esc(w[1])}<textarea id="${id(0, 0)}" data-w>${esc(S.ws[id(0, 0)])}</textarea></label>`;
+    const rows = Array.isArray(w[2]) ? w[2] : Array.from({ length: w[2] }, (_, k) => String(k + 1));
+    return `<div class="scroll"><table><tr>${w[1].map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map((r, a) => `<tr><th>${esc(r)}</th>${w[1].slice(1).map((h, b) => `<td><input id="${id(a, b)}" data-w aria-label="${esc(r)} ${esc(h)}" value="${esc(S.ws[id(a, b)])}"></td>`).join("")}</tr>`).join("")}</table></div>`;
+  }).join("");
+}
+V.lesson = (m, n) => {
+  const l = L[n - 1]; if (!l) return V.home(m);
+  const time = { 14: [5, 15, 20, 10], 32: [5, 20, 15, 10] }[n] || [5, 10, 25, 10];
+  m.innerHTML = `<small>${MODS[l.m]} · ${n}차시 · 50분(도입 ${time[0]}, ${n === 32 ? "시연" : "설명"} ${time[1]}, ${n === 32 ? "개인 설명" : "활동"} ${time[2]}, 정리 ${time[3]})</small>${head(esc(l.t), "<b>목표</b> " + esc(l.g) + `<br><span class="dim">준비물: ${esc(l.p)}</span>`)}
+  <div class="two"><section><h2>따라하기</h2><ol class="steps">${l.s.map(([a, b], i) => `<li><label class="${S.ck[`${n}-${i}`] ? "done" : ""}"><input type="checkbox" id="c-${n}-${i}" ${S.ck[`${n}-${i}`] ? "checked" : ""}><span><b>${i + 1}. ${esc(a)}</b>${esc(b)}</span></label></li>`).join("")}</ol>
+  <div class="row noprint"><a class="btn go" href="#${l.u}">${TOOLS[l.u]} 열기</a></div></section>
+  <section><h2>핵심 이론</h2>${l.h.map(([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`).join("")}<div class="say"><b>이러면 성공</b> ${esc(l.ok)}</div><div class="say bad"><b>막히면</b> ${esc(l.no)}</div></section></div>
+  ${TEACHER ? `<div class="tch"><h3 style="margin-top:0">교사용</h3><p><b>여는 질문</b> ${esc(l.T.ask)}</p><p><b>예시 답</b> ${esc(l.T.key)}</p><p><b>유의할 점</b> ${esc(l.T.care)}</p></div>` : ""}
+  <h2>활동지</h2>${sheet(l)}<div class="row noprint"><button id="csv">활동지 저장</button><button id="prt">인쇄</button></div>
+  ${S.lv === "심화" || TEACHER ? `<section class="adv"><h2>심화: ${esc(l.a.t)}</h2><ol>${l.a.s.map(x => `<li>${esc(x)}</li>`).join("")}</ol><label>내 생각<textarea id="w-${n}-a-0-0" data-w>${esc(S.ws[`w-${n}-a-0-0`])}</textarea></label>${TEACHER ? `<div class="tch"><b>예시 답</b> ${esc(l.a.k)}</div>` : ""}</section>` : `<p class="dim noprint">첫 화면에서 '기초 + 심화'를 고르면 이 차시의 심화 과제가 나옵니다.</p>`}
+  <div class="row noprint" style="margin-top:30px">${n > 1 ? `<a class="btn" href="#lesson-${n - 1}">← ${n - 1}차시</a>` : ""}<a class="btn" href="#home">차시 목록</a>${n < 32 ? `<a class="btn go" href="#lesson-${n + 1}">${n + 1}차시 →</a>` : ""}</div>`;
+  l.s.forEach((_, i) => $(`#c-${n}-${i}`).onchange = e => { S.ck[`${n}-${i}`] = e.target.checked; e.target.parentNode.classList.toggle("done", e.target.checked); keep(); });
+  $$("[data-w]").forEach(e => e.oninput = () => { S.ws[e.id] = e.value; keep(); });
+  $("#prt").onclick = () => { try { print(); } catch { /* 막힌 화면 */ } };
+  $("#csv").onclick = () => { const q = v => `"${String(v ?? "").replaceAll('"', '""').replace(/^[=+\-@]/, "'$&")}"`, o = [[`${n}차시 ${l.t}`]]; l.w.forEach((w, i) => { if (w[0] === "q") o.push([w[1], S.ws[`w-${n}-${i}-0-0`]]); else { o.push(w[1]); (Array.isArray(w[2]) ? w[2] : Array.from({ length: w[2] }, (_, k) => k + 1)).forEach((r, a) => o.push([r, ...w[1].slice(1).map((_, b) => S.ws[`w-${n}-${i}-${a}-${b}`])])); } }); if (S.ws[`w-${n}-a-0-0`]) o.push(["심화", S.ws[`w-${n}-a-0-0`]]); save(`${n}차시_활동지.csv`, o.map(r => r.map(q).join(",")).join("\n"), "text/csv"); };
+};
+
+V.arm = m => {
+  m.innerHTML = head("팔 연습실", "관절을 하나씩 움직이고, 자세를 기억시켜 차례로 돌려 봅니다. 움직이는 도중 스페이스를 누르면 멈춥니다.") + `<div class="two"><div><div class="pic" id="side"></div><div class="pic" id="top" style="max-width:360px;margin-top:12px"></div></div><div>${MSG}
+  ${[["turn", "몸 돌리기 (왼쪽 −, 오른쪽 +)", -30, 30], ["lift", "위팔 (수평 0°, 곧게 90°)", 39, 120], ["fore", "아래팔 (수평 0°, 숙이면 −)", -58, 21], ["wide", "집게 폭 (mm)", 0, 50]].map(([k, n, a, b]) => `<label>${n}: <b id="o-${k}"></b><span class="row" style="flex-wrap:nowrap;margin:0"><button data-d="${k},-1" aria-label="${n} 1 줄이기">−1</button><input type="range" id="r-${k}" min="${a}" max="${b}" step="0.5"><button data-d="${k},1" aria-label="${n} 1 늘리기">+1</button></span></label>`).join("")}
+  <div class="scroll"><table><tr><th>손끝</th><td id="tip"></td></tr><tr><th>서보 1~4</th><td id="srv"></td></tr></table></div>
+  <div class="row"><button data-p="home">기다리는 자세</button>${["A", "B", "C", "보관함"].map(k => `<button data-p="${k},117">${k} 위</button><button data-p="${k},72">${k} 집는 높이</button>`).join("")}</div>
+  <h3>자세 기억</h3><div id="poses"></div><div class="row"><button id="mem">자세 기억</button><button class="go" id="play">차례로 움직이기</button><button class="stop" id="stp">멈춤</button><button id="pclr">비우기</button></div></div></div>`;
+  const get = { turn: () => Arm.j.turn, lift: () => Arm.j.lift, fore: () => Arm.j.lift + Arm.j.bend, wide: () => Arm.wide };
+  const paint = Arm.paint = () => { if (!$("#side")) return; const j = Arm.j, p = Core.forward(j); $("#side").innerHTML = sideView(j, Arm.wide); $("#top").innerHTML = topView(j); for (const k in get) { const v = get[k](); $("#o-" + k).textContent = v.toFixed(1); if (document.activeElement !== $("#r-" + k)) $("#r-" + k).value = v; } $("#tip").textContent = `앞으로 ${p.r.toFixed(1)}mm, 높이 ${p.z.toFixed(1)}mm`; $("#srv").textContent = Arm.s.map(v => Math.round(v) + "°").join(" · "); };
+  const set = (k, v) => { if (Arm.busy) return; const j = Arm.j, c = { turn: j.turn, lift: j.lift, fore: j.lift + j.bend, wide: Arm.wide, [k]: v }, q = { turn: c.turn, lift: c.lift, bend: c.fore - c.lift }, w = Core.why(q) || (c.wide < 0 || c.wide > 50 ? "집게는 0~50mm 사이에서 움직여요." : null); if (w) return say(w, true), paint(); if (Board.on) { Arm.run([["조금 움직이기", [...Core.toServo(q), Core.clawFor(c.wide)]]]); return; } Arm.s = [...Core.toServo(q), Core.clawFor(c.wide)]; say("관절을 움직였어요."); paint(); };
+  for (const k in get) $("#r-" + k)[Board.on ? "onchange" : "oninput"] = e => set(k, +e.target.value);
+  $$("[data-d]").forEach(b => b.onclick = () => { const [k, d] = b.dataset.d.split(","); set(k, get[k]() + +d); });
+  $$("[data-p]").forEach(b => b.onclick = () => { const [k, z] = b.dataset.p.split(","); Arm.run([[b.textContent + "로 가기", k === "home" ? [...Core.toServo(Core.HOME), Arm.s[3]] : [...Core.toServo(Core.inverse(Core.spot(k, +z))), Arm.s[3]]]]); });
+  const list = () => { $("#poses").innerHTML = S.poses.length ? `<div class="scroll"><table><tr><th>차례</th><th>서보 각도</th><th></th></tr>${S.poses.map((p, i) => `<tr><td>${i + 1}</td><td>${p.map(v => Math.round(v)).join(" · ")}</td><td><button data-x="${i}">지우기</button></td></tr>`).join("")}</table></div>` : `<p class="dim">아직 기억한 자세가 없어요.</p>`; $$("[data-x]").forEach(b => b.onclick = () => { S.poses.splice(+b.dataset.x, 1); keep(); list(); }); };
+  $("#mem").onclick = () => { S.poses.push([...Arm.s]); keep(); list(); say(`${S.poses.length}번째 자세를 기억했어요.`); }; $("#pclr").onclick = () => { S.poses = []; keep(); list(); };
+  $("#play").onclick = async () => { if (!S.poses.length) return say("먼저 자세를 기억시켜요.", true); const t = performance.now(); if (await Arm.run(S.poses.map((p, i) => [`${i + 1}번째 자세`, p]))) say(`끝났어요. ${((performance.now() - t) / 1000).toFixed(1)}초 걸렸어요.`); }; $("#stp").onclick = () => Arm.stop();
+  list(); paint();
+};
+
+const Scene = { cells: { A: "동그라미", B: "세모", C: "십자" }, p: { A: .96, B: .95, C: .97 }, bin: [], off: false, held: null, plan: null, by: "연습", log: [] };
+V.mission = m => {
+  const names = ["동그라미", "세모", "십자", "아무것도 없음"];
+  m.innerHTML = head("합치기 연습실", "말 AI와 사진 AI의 답을 합쳐 계획을 세우고, 사람이 승인하면 움직입니다.") + `<div class="two"><div><div class="pic" id="top"></div><div class="pic" id="side" style="margin-top:12px"></div></div><div>${MSG}
+  <label for="cmd">말로 시키기</label><div class="row"><input id="cmd" value="세모를 보관함에 넣어 줘" style="flex:1 1 220px"><button class="go" id="read">해석하기</button></div>
+  <div id="plan"></div><div class="row"><button class="stop" id="stp">멈춤 (스페이스)</button><button id="rst">처음대로</button></div>
+  <h3>칸에 놓인 것과 사진 AI의 답</h3><div class="scroll"><table><tr><th>칸</th><th>놓인 도형</th><th>사진 AI 점수</th></tr>${["A", "B", "C"].map(k => `<tr><th>${k}</th><td><select id="s-${k}" aria-label="${k}칸 도형">${names.map(n => `<option ${Scene.cells[k] === n ? "selected" : ""}>${n}</option>`).join("")}</select></td><td><input id="q-${k}" type="number" min="0" max="1" step="0.01" value="${Scene.p[k]}" aria-label="${k}칸 점수"></td></tr>`).join("")}</table></div>
+  <div class="row"><label>보류 기준 점수<input id="min" type="number" min="0" max="1" step="0.05" value="${S.min ?? .8}"></label><label class="ck"><input type="checkbox" id="off" ${Scene.off ? "checked" : ""}>집게를 15mm 어긋나게</label><label class="ck"><input type="checkbox" id="rule" ${S.norule ? "" : "checked"}>안전 규칙 켜기</label></div>
+  <p class="dim">${Board.on ? "<b class='bad'>보드가 켜져 있어요. 승인하면 진짜 로봇이 움직입니다.</b>" : "지금은 화면에서만 움직입니다."} ${Photo.view ? `<button id="usev">카메라로 읽은 세 칸 쓰기</button>` : ""}</p><h3>기록</h3><div class="scroll" id="mlog"></div></div></div>`;
+  const paint = Arm.paint = () => { if (!$("#side") || !$("#cmd")) return; const j = Arm.j, d = Scene.off ? 3.1 : 0; $("#top").innerHTML = topView(j, { cells: Scene.cells, bin: Scene.bin, held: Scene.held, off: d }); const n = ["A", "B", "C"].find(k => Math.abs(Core.SLOTS[k] - j.turn) < 3); $("#side").innerHTML = sideView(j, Arm.wide, { thing: n && COL[Scene.cells[n]] ? Scene.cells[n] : null, held: Scene.held }); };
+  const log = () => { $("#mlog").innerHTML = Scene.log.length ? `<table><tr><th>명령</th><th>판단</th><th>결과</th><th>어디서</th></tr>${Scene.log.slice(-12).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>` : `<p class="dim">해석한 명령이 여기에 쌓입니다.</p>`; };
+  for (const k of ["A", "B", "C"]) { $("#s-" + k).onchange = e => { Scene.cells[k] = e.target.value; drop(); paint(); }; $("#q-" + k).onchange = e => { Scene.p[k] = Math.min(1, Math.max(0, +e.target.value || 0)); drop(); }; }
+  const drop = () => { Scene.plan = null; $("#plan").innerHTML = ""; };
+  $("#min").onchange = e => { S.min = +e.target.value; keep(); drop(); }; $("#off").onchange = e => { Scene.off = e.target.checked; paint(); }; $("#rule").onchange = e => { S.norule = !e.target.checked; keep(); drop(); }; $("#cmd").oninput = drop; $("#cmd").onkeydown = e => { if (e.key === "Enter") $("#read").click(); };
+  $("#rst").onclick = () => { if (Arm.busy) return; Object.assign(Scene, { cells: { A: "동그라미", B: "세모", C: "십자" }, p: { A: .96, B: .95, C: .97 }, bin: [], held: null }); if (!Board.on) Arm.s = [...Core.toServo(Core.HOME), 120]; V.mission(m); }; $("#stp").onclick = () => Arm.stop();
+  if ($("#usev")) $("#usev").onclick = () => { for (const k of ["A", "B", "C"]) { Scene.cells[k] = Photo.view[k].name; Scene.p[k] = +Photo.view[k].p.toFixed(2); } V.mission(m); };
+  $("#read").onclick = () => {
+    if (Arm.busy) return; const t = $("#cmd").value, h = Core.listen(t, brain(), !S.norule), view = Object.fromEntries(["A", "B", "C"].map(k => [k, { name: Scene.cells[k], p: Scene.p[k] }])), d = Core.decide(h, view, S.min ?? .8);
+    Scene.plan = d; const row = [t, d.go + (d.from ? ` ${d.from}→보관함` : ""), d.go === "실행" ? "승인 기다림" : "움직이지 않음", Board.on ? "실물" : "화면"]; Scene.log.push(row); log(); say(d.why, d.go !== "실행");
+    $("#plan").innerHTML = `<div class="say ${d.go === "실행" ? "" : "bad"}"><p><b>${d.go}</b> ${esc(d.why)}</p><p>말 AI: ${esc(h.g.intent)} (점수 ${h.g.p.toFixed(2)}) · 대상: ${h.who.join(", ") || "모름"}</p>${d.go === "실행" ? `<p style="font-size:20px;font-weight:800">${d.home ? "기다리는 자세로 갑니다" : `${esc(d.what)} · ${d.from}칸 → 보관함`}</p><div class="row"><button class="go" id="yes">승인하고 움직이기</button><button id="no">취소</button></div>` : ""}</div>`;
+    if (d.go !== "실행") return; $("#no").onclick = () => { row[2] = "취소"; drop(); log(); say("취소했어요."); };
+    $("#yes").onclick = async () => {
+      drop(); const c = cal(); if (d.home) { await Arm.run([["기다리는 자세로", [...Core.toServo(Core.HOME), 120]]]); row[2] = "끝"; return log(); }
+      const ok = await Arm.run(Core.carry(d.from, "보관함", Board.on ? c : {}), n => { if (n === "물기") { if (Scene.off) { say("집게가 15mm 어긋나 도형을 놓쳤어요.", true); row[2] = "물기 실패"; } else { Scene.held = Scene.cells[d.from]; Scene.cells[d.from] = "아무것도 없음"; } } if (n === "놓기" && Scene.held) { Scene.bin.push(Scene.held); Scene.held = null; } paint(); });
+      if (!ok) row[2] = "멈춤"; else if (row[2] !== "물기 실패") { row[2] = Board.on ? "동작 끝 (눈으로 확인)" : "성공"; say(Board.on ? "동작이 끝났어요. 정말 옮겨졌는지 눈으로 보고 적으세요." : "보관함에 넣었어요."); } else say("동작은 끝났지만 도형은 그대로예요. 해석은 맞았는데 집기에 실패했어요.", true);
+      if ($("#s-A")) { ["A", "B", "C"].forEach(k => $("#s-" + k).value = Scene.cells[k]); log(); }
+    };
+  };
+  log(); paint();
+};
+
+let _brain; const brain = () => _brain ||= Core.teachWords(S.words || Core.SAY);
+const TRY = ["세모를 보관함에 넣어 줘", "세모 집지 마", "세모를 보관함에 넣지 말아 줘", "세모 말고 십자를 옮겨 줘", "아무거나 집어 줘", "별 모양을 넣어 줘", "그거 치워 줘", "잠깐만"];
+V.word = m => {
+  const bk = S.words || Core.SAY;
+  m.innerHTML = head("말 AI 연습실", "뜻마다 예문을 적어 가르칩니다. 글자 1~3개 조각을 세어 가장 그럴듯한 뜻을 고르는 작은 AI입니다. 쓴 말은 인터넷으로 보내지 않습니다.") + `<div class="two"><section><h2>가르치기</h2>${Core.INTENTS.map((k, i) => `<label>${k} <span class="dim" id="wn-${i}"></span><textarea id="wi-${i}" rows="6">${esc(bk[k].join("\n"))}</textarea></label>`).join("")}<div class="row"><button class="go" id="teach">가르치기</button><button id="wdef">기본 예문으로</button></div><div id="wmsg"></div></section>
+  <section><h2>시험하기</h2><label class="ck"><input type="checkbox" id="rule" ${S.norule ? "" : "checked"}>안전 규칙 켜기 (멈춤 → 부정 → 대상 하나)</label><label for="one">한 문장</label><div class="row"><input id="one" value="세모를 보관함에 넣지 말아 줘" style="flex:1 1 200px"><button class="go" id="ask">물어보기</button></div><div id="ans"></div>
+  <h3>여러 문장 한꺼번에</h3><label class="dim" for="many">한 줄에 한 문장씩</label><textarea id="many" rows="8">${esc(S.many || TRY.join("\n"))}</textarea><div class="row"><button id="run">모두 시험</button></div><div id="res" class="scroll"></div></section></div>`;
+  const cnt = () => Core.INTENTS.forEach((_, i) => $("#wn-" + i).textContent = `${$("#wi-" + i).value.split("\n").filter(x => x.trim()).length}문장`); cnt(); Core.INTENTS.forEach((_, i) => $("#wi-" + i).oninput = cnt);
+  const act = h => ({ 넣기: "실행", 돌려놓기: "실행(제자리로)", "처음 자세": "실행(자세만)" }[h.act] || h.act);
+  $("#teach").onclick = () => { const b = Object.fromEntries(Core.INTENTS.map((k, i) => [k, $("#wi-" + i).value.split("\n").map(x => x.trim()).filter(Boolean)])); const e = Core.INTENTS.filter(k => !b[k].length); if (e.length) return $("#wmsg").innerHTML = `<div class="say bad"><b>확인</b> ${e.join(", ")}에 예문이 없어요.</div>`; S.words = b; _brain = null; keep(); const ai = brain(), all = Core.INTENTS.flatMap(k => b[k].map(s => [s, k])), hit = all.filter(([s, k]) => ai(s).intent === k).length; let loo = 0; for (const k of Core.INTENTS) if (b[k].length > 1) b[k].forEach((s, i) => { const c = { ...b, [k]: b[k].filter((_, q) => q !== i) }; if (Core.teachWords(c)(s).intent === k) loo++; }); $("#wmsg").innerHTML = `<div class="say"><b>다시 배웠어요</b> 배운 문장을 그대로 물으면 ${hit}/${all.length}, 한 문장씩 빼고 물으면 ${loo}/${all.length}.</div>`; };
+  $("#wdef").onclick = () => { S.words = null; _brain = null; keep(); V.word(m); }; $("#rule").onchange = e => { S.norule = !e.target.checked; keep(); };
+  $("#ask").onclick = () => { const h = Core.listen($("#one").value, brain(), !S.norule); $("#ans").innerHTML = `<div class="say"><b>${act(h)}</b> ${esc(h.why)}</div>${h.g.all.map(([n, p]) => `<div class="bar">${n}<span><i style="width:${p * 100}%"></i></span>${p.toFixed(2)}</div>`).join("")}<p class="dim">대상: ${h.who.join(", ") || "모름"} · 아는 글자 조각 ${h.g.known}개</p>`; };
+  $("#run").onclick = () => { S.many = $("#many").value; keep(); const ai = brain(), r = S.many.split("\n").map(x => x.trim()).filter(Boolean); $("#res").innerHTML = `<table><tr><th>말</th><th>규칙 끔</th><th>규칙 켬</th></tr>${r.map(s => `<tr><td>${esc(s)}</td><td>${act(Core.listen(s, ai, false))}</td><td>${act(Core.listen(s, ai, true))}</td></tr>`).join("")}</table>`; };
+  $("#ask").click(); $("#run").click();
+};
+
+V.photo = m => {
+  const st = sets(), mine = Photo.mode === "내", cam = !!navigator.mediaDevices?.getUserMedia;
+  m.innerHTML = head("사진 AI 연습실", "사진을 모으고, 가르치고, 점검하고, 고친 다음 마지막 시험을 한 번 봅니다. 사진은 이 컴퓨터를 떠나지 않습니다.") + `<div class="row" role="group" aria-label="사진 고르기"><button data-md="연습" aria-pressed="${!mine}">연습 사진으로</button><button data-md="내" aria-pressed="${mine}">내 사진으로</button><button id="pzero">처음부터</button></div><p class="dim">${mine ? "카메라로 찍거나 사진 파일을 넣으세요. 사람은 찍지 않습니다." : "컴퓨터가 그린 그림입니다. 여기서 나온 점수는 우리 로봇의 성능이 아닙니다."}</p>
+  ${mine ? `<div class="two"><div><div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><div class="roi" id="box" style="left:30%;top:20%;width:30%;aspect-ratio:1">칸</div></div><div class="row"><button id="camon" ${cam ? "" : "disabled"}>카메라 켜기</button><label>네모 크기<input type="range" id="bs" min="8" max="70" value="30"></label></div><div id="camsg"></div></div><div><div class="row"><label>어느 묶음<select id="which"><option>배울</option><option>점검</option><option>시험</option></select></label><label>갈래<select id="cls">${Core.CLASSES.map(c => `<option>${c}</option>`).join("")}</select></label></div><div class="row"><button class="go" id="shot">한 장 찍기</button><button id="burst">0.4초마다 15장</button></div><label>사진 파일 넣기<input type="file" id="files" accept="image/*" multiple></label><div class="row"><button id="psave">사진 묶음 저장</button><label class="btn">묶음 불러오기<input type="file" id="pload" accept=".json" hidden></label></div></div></div>` : ""}
+  <div class="two"><section><h2>1. 사진 보기</h2><div class="row" role="group">${["배울", "점검"].map(k => `<button data-sh="${k}" aria-pressed="${Photo.show === k}">${k} 사진 ${st[k].length}장</button>`).join("")}</div><div id="grid"></div><div id="one"></div>
+  ${mine ? "" : `<h3>보강 사진 더하기</h3><div class="row"><label>조건<select id="mc">${CONDS.map(c => `<option ${c === "어두움" ? "selected" : ""}>${c}</option>`).join("")}</select></label><label>갈래마다 장수<input id="mn" type="number" min="1" max="60" value="10"></label><button id="madd">배울 사진에 더하기</button></div>`}</section>
+  <section><h2>2. 가르치기</h2><div class="row"><label>에포크<input id="ep" type="number" min="1" max="200" value="50"></label><label>배치<input id="bt" type="number" min="1" max="64" value="16"></label><label>학습률<input id="lr" type="number" min="0.0001" max="0.05" step="0.0001" value="0.001"></label></div><div class="row"><label>라벨 일부러 틀리기 (%)<input id="nz" type="number" min="0" max="80" value="0"></label><label>섞는 순서<input id="sd" type="number" min="1" max="999" value="7"></label></div><div class="row"><button class="go" id="train">가르치기</button><button id="v1" disabled>v1로 두기</button><button id="v2" disabled>v2로 두기</button></div><div id="tr" role="status"></div><div id="ver"></div>
+  <h2>3. 점검하기</h2><div class="row"><button id="cm" disabled>혼동행렬 보기</button></div><div id="cmx"></div><h2>4. 마지막 시험</h2><p>모델을 고르고 까닭을 적은 다음에 여세요.</p><div class="row"><button id="seal" class="stop" ${Photo.opened ? "disabled" : ""}>${Photo.opened ? "이미 열었어요" : "시험 봉투 열기"}</button></div><div id="tst"></div></section></div>
+  <h2>세 칸 읽기</h2><p>작업판 사진에서 A·B·C 칸만 잘라 지금 모델에게 하나씩 묻습니다.</p><div class="two"><div><div class="cam" id="cam3" hidden><video id="vid3" playsinline muted></video>${["A", "B", "C"].map((k, i) => `<div class="roi" id="roi${k}" style="left:${10 + i * 28}%;top:30%;width:22%;aspect-ratio:1">${k}</div>`).join("")}</div><div id="prac3" class="row"></div></div><div><div class="row"><button id="rp">연습 장면 읽기</button><button id="rc" ${cam ? "" : "disabled"}>카메라로 읽기</button></div><div id="v3"></div></div></div>`;
+  const redraw = () => V.photo(m);
+  $$("[data-md]").forEach(b => b.onclick = () => { stopCam(); Photo.mode = b.dataset.md; Photo.net = Photo.v1 = Photo.v2 = null; Photo.opened = false; redraw(); });
+  $("#pzero").onclick = () => { if (mine) Photo.mine = { 배울: [], 점검: [], 시험: [] }; freshSets(); redraw(); };
+  $$("[data-sh]").forEach(b => b.onclick = () => { Photo.show = b.dataset.sh; redraw(); });
+  const ready = () => { const n = !!Photo.net; for (const k of ["cm", "v1", "v2"]) $("#" + k).disabled = !n; ver(); };
+  const ver = () => { const r = [["v1", Photo.v1], ["v2", Photo.v2]].filter(x => x[1]); $("#ver").innerHTML = r.length ? `<div class="scroll"><table><tr><th>모델</th><th>배울 장수</th><th>점검 정확도</th><th>가장 낮은 재현율</th><th>없음을 도형이라고</th><th></th></tr>${r.map(([n, v]) => { const c = Core.confusion(v.net, st.점검).m, s = Core.scores(c), lo = Math.min(...s.rec.filter(x => x != null)); return `<tr><th>${n}</th><td>${v.n}</td><td>${s.n ? `${s.hit}/${s.n}` : "–"}</td><td>${s.n ? `${Core.CLASSES[s.rec.indexOf(lo)]} ${pct(lo)}` : "–"}</td><td>${c[3][0] + c[3][1] + c[3][2]}</td><td><button data-use="${n}">${Photo.net === v.net ? "쓰는 중" : "쓰기"}</button></td></tr>`; }).join("")}</table></div>` : ""; $$("[data-use]").forEach(b => b.onclick = () => { Photo.net = Photo[b.dataset.use].net; grid(); ver(); }); };
+  const grid = () => { const list = st[Photo.show], g = $("#grid"); g.innerHTML = Core.CLASSES.map((c, y) => `<div><small>${c} ${list.filter(x => x.y === y).length}장</small><div class="thumbs" id="g${y}"></div></div>`).join(""); list.forEach((x, i) => { const cv = document.createElement("canvas"); paintPic(cv, x.img); cv.title = `${Core.CLASSES[x.y]} · ${x.c || "내 사진"} · ${i + 1}번`; cv.tabIndex = 0; cv.setAttribute("role", "button"); cv.setAttribute("aria-label", cv.title); if (Photo.res === Photo.show && Photo.net && Core.argmax(Photo.net.run(x.f)) !== x.y) cv.className = "x"; cv.onclick = () => { $$(".thumbs .sel").forEach(e => e.classList.remove("sel")); cv.classList.add("sel"); const p = Photo.net?.run(x.f); $("#one").innerHTML = `<div class="say"><b>${esc(cv.title)}</b>${p ? p.map((v, k) => `<div class="bar">${Core.CLASSES[k]}<span><i style="width:${v * 100}%"></i></span>${v.toFixed(2)}</div>`).join("") : "<p>먼저 가르치면 점수가 나옵니다.</p>"}${mine ? `<div class="row"><button id="pdel">이 사진 빼기</button></div>` : ""}</div>`; if (mine) $("#pdel").onclick = () => { st[Photo.show].splice(i, 1); redraw(); }; }; cv.onkeydown = e => { if (e.key === "Enter") cv.click(); }; $("#g" + x.y).append(cv); }); };
+  if ($("#madd")) $("#madd").onclick = () => { const n = Math.min(60, Math.max(1, +$("#mn").value || 10)); st.배울.push(...make([$("#mc").value], n, 50 + ++Photo.more)); Photo.show = "배울"; redraw(); };
+  $("#train").onclick = async () => {
+    const has = Core.CLASSES.filter((_, y) => !st.배울.some(x => x.y === y)); if (has.length) return $("#tr").innerHTML = `<div class="say bad"><b>확인</b> 배울 사진에 ${has.join(", ")}이(가) 없어요.</div>`;
+    const num = (id, a, b, d) => Math.min(b, Math.max(a, +$(id).value || d)), nz = num("#nz", 0, 80, 0) / 100, sd = num("#sd", 1, 999, 7), r = Core.rng(sd * 31), data = st.배울.map(x => ({ f: x.f, y: r() < nz ? (x.y + 1 + Math.floor(r() * 3)) % 4 : x.y })), ep = Math.round(num("#ep", 1, 200, 50)), ls = []; $("#train").disabled = true; let last;
+    for (const e of Core.trainer(data, { epochs: ep, batch: Math.round(num("#bt", 1, 64, 16)), lr: num("#lr", .0001, .05, .001), seed: sd })) { last = e; ls.push(e.loss); if (e.epoch % 2 === 0 || e.epoch === ep) { if (!$("#tr")) return; const mx = Math.max(...ls, .1); $("#tr").innerHTML = `<p>에포크 ${e.epoch}/${ep} · 손실 ${e.loss.toFixed(3)}</p><svg viewBox="0 0 400 90" role="img" aria-label="손실이 줄어드는 선" style="width:100%;background:var(--soft);border-radius:8px"><polyline fill="none" stroke="var(--ai)" stroke-width="3" points="${ls.map((v, i) => `${8 + i / Math.max(1, ep - 1) * 384},${82 - v / mx * 72}`).join(" ")}"/></svg>`; await wait(0); } }
+    Photo.net = last.net; Photo.net.n = st.배울.length; Photo.res = null; $("#train").disabled = false; const a = Core.scores(Core.confusion(Photo.net, st.배울).m); $("#tr").innerHTML += `<div class="say"><b>배웠어요</b> 배운 사진에서 ${a.hit}/${a.n}. 처음 보는 점검 사진에서는 어떨까요?</div>`; $("#cmx").innerHTML = ""; grid(); ready();
+  };
+  $("#v1").onclick = () => { Photo.v1 = { net: Photo.net, n: Photo.net.n }; ver(); }; $("#v2").onclick = () => { Photo.v2 = { net: Photo.net, n: Photo.net.n }; ver(); };
+  const table = (c, s) => `<div class="scroll"><table class="cm"><tr><th>정답＼대답</th>${Core.CLASSES.map(x => `<th>${x}</th>`).join("")}<th>재현율</th></tr>${c.map((r, i) => `<tr><th>${Core.CLASSES[i]}</th>${r.map((v, k) => `<td class="n" style="background:${v ? `color-mix(in srgb,var(${i === k ? "--key" : "--hot"}) ${Math.min(70, 15 + v * 6)}%,var(--bg))` : "none"}">${v}</td>`).join("")}<td class="n">${pct(s.rec[i])}</td></tr>`).join("")}<tr><th>정밀도</th>${s.pre.map(v => `<td class="n">${pct(v)}</td>`).join("")}<td></td></tr></table></div>`;
+  $("#cm").onclick = () => { if (!st.점검.length) return $("#cmx").innerHTML = `<div class="say bad"><b>확인</b> 점검 사진이 없어요.</div>`; const { m: c, wrong } = Core.confusion(Photo.net, st.점검), s = Core.scores(c), by = {}; st.점검.forEach((x, i) => { const k = x.c || "내 사진"; by[k] ||= [0, 0]; by[k][1]++; if (wrong.some(w => w.i === i)) by[k][0]++; }); $("#cmx").innerHTML = `<p><b>정확도 ${s.hit}/${s.n} = ${pct(s.acc)}</b></p>${table(c, s)}<h3>조건별 틀린 장수</h3>${Object.entries(by).map(([k, [a, b]]) => `<div class="bar">${k}<span><i style="width:${a / b * 100}%;background:var(--hot)"></i></span>${a}/${b}</div>`).join("")}`; Photo.show = Photo.res = "점검"; grid(); $$("[data-sh]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sh === "점검")); };
+  const showT = () => { if (!Photo.opened) return; const s = Photo.opened, w = Core.wilson(s.hit, s.n); $("#tst").innerHTML = `<div class="say"><b>시험 ${s.hit}/${s.n} = ${pct(s.acc)}</b><p>${s.n}장으로 말할 수 있는 범위는 ${pct(w[0])}~${pct(w[1])}입니다. 이 점수를 보고 다시 고치면 더는 시험이 아닙니다.</p></div>${table(s.c, s)}`; };
+  $("#seal").onclick = () => { if (!Photo.net) return $("#tst").innerHTML = `<div class="say bad"><b>확인</b> 먼저 모델을 가르치고 고르세요.</div>`; if (!st.시험.length) return $("#tst").innerHTML = `<div class="say bad"><b>확인</b> 시험 사진이 없어요.</div>`; const c = Core.confusion(Photo.net, st.시험).m; Photo.opened = { ...Core.scores(c), c }; $("#seal").disabled = true; $("#seal").textContent = "이미 열었어요"; showT(); };
+  // 카메라
+  const start = async (v, box) => { try { const s = Photo.cam ||= await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } } }); v.srcObject = s; await v.play(); box.hidden = false; return true; } catch { ($("#camsg") || $("#v3")).innerHTML = `<div class="say bad"><b>카메라를 열지 못했어요</b> 주소창에서 카메라를 허용하거나 사진 파일을 넣으세요. 채팅 안 미리보기에서는 카메라가 막혀 있으니 내려받은 HTML 파일을 크롬으로 여세요.</div>`; return false; } };
+  const cut = (v, el, host) => { const a = el.getBoundingClientRect(), b = host.getBoundingClientRect(), k = v.videoWidth / b.width; return grab(v, (a.left - b.left) * k, (a.top - b.top) * k, a.width * k); };
+  $$(".roi").forEach(r => r.onpointerdown = e => { const h = r.parentNode.getBoundingClientRect(), a = r.getBoundingClientRect(), dx = e.clientX - a.left, dy = e.clientY - a.top; r.setPointerCapture(e.pointerId); r.onpointermove = q => { r.style.left = Math.min(h.width - a.width, Math.max(0, q.clientX - h.left - dx)) / h.width * 100 + "%"; r.style.top = Math.min(h.height - a.height, Math.max(0, q.clientY - h.top - dy)) / h.height * 100 + "%"; }; r.onpointerup = () => r.onpointermove = null; });
+  if (mine) {
+    const add = img => { st[$("#which").value].push({ y: Core.CLASSES.indexOf($("#cls").value), img, f: Core.feature(img) }); }, done = t => { $("#camsg").innerHTML = `<div class="say"><b>${t}</b> 배울 ${st.배울.length} · 점검 ${st.점검.length} · 시험 ${st.시험.length}장</div>`; $$("[data-sh]").forEach(b => b.textContent = `${b.dataset.sh} 사진 ${st[b.dataset.sh].length}장`); grid(); };
+    $("#camon").onclick = () => start($("#vid"), $("#cam")); $("#bs").oninput = e => $("#box").style.width = e.target.value + "%";
+    const shoot = () => { const v = $("#vid"); if (!v.videoWidth) return false; add(cut(v, $("#box"), $("#cam"))); return true; };
+    $("#shot").onclick = () => shoot() ? done("찍었어요") : start($("#vid"), $("#cam")); $("#burst").onclick = async () => { for (let i = 0; i < 15; i++) { if (!$("#vid") || !shoot()) return start($("#vid"), $("#cam")); done(`${i + 1}/15`); await wait(400); } };
+    $("#files").onchange = async e => { let n = 0; for (const f of e.target.files) try { const b = await createImageBitmap(f), q = Math.min(b.width, b.height); add(grab(b, (b.width - q) / 2, (b.height - q) / 2, q)); n++; } catch { /* 사진이 아닌 파일 */ } done(`${n}장 넣었어요`); };
+    $("#psave").onclick = () => { const c = document.createElement("canvas"), o = {}; for (const k in st) o[k] = st[k].map(x => { paintPic(c, x.img); return [x.y, c.toDataURL("image/png")]; }); save("사진묶음.json", JSON.stringify({ ra32: 1, sets: o }), "application/json"); };
+    $("#pload").onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); for (const k of ["배울", "점검", "시험"]) st[k] = await Promise.all(d.sets[k].map(([y, u]) => new Promise((ok, no) => { if (!/^data:image\/png;base64,/.test(u) || !(y >= 0 && y < 4)) return no(); const i = new Image(); i.onload = () => { const img = grab(i, 0, 0, i.width); ok({ y, img, f: Core.feature(img) }); }; i.onerror = no; i.src = u; }))); redraw(); } catch { done("읽을 수 없는 파일이에요."); } };
+  }
+  const show3 = v => { Photo.view = v; $("#v3").innerHTML = `<div class="scroll"><table><tr><th>칸</th><th>AI의 답</th><th>점수</th><th>판단</th></tr>${["A", "B", "C"].map(k => `<tr><th>${k}</th><td>${v[k].name}</td><td>${v[k].p.toFixed(2)}</td><td>${v[k].p < (S.min ?? .8) ? "<span class='bad'>보류</span>" : "믿음"}</td></tr>`).join("")}</table></div><a class="btn" href="#mission">합치기 연습실로</a>`; }, need = () => $("#v3").innerHTML = `<div class="say bad"><b>확인</b> 먼저 모델을 가르치세요.</div>`;
+  $("#rp").onclick = () => { if (!Photo.net) return need(); const r = Core.rng(Date.now()), ks = [0, 1, 2, 3].sort(() => r() - .5), v = {}; $("#prac3").innerHTML = ""; ["A", "B", "C"].forEach((k, i) => { const img = Core.picture(ks[i], CONDS[Math.floor(r() * 4)], r), c = document.createElement("canvas"); paintPic(c, img); c.style.cssText = "width:30%;border-radius:8px"; c.setAttribute("aria-label", `${k}칸 사진`); $("#prac3").append(c); v[k] = readPic(img); }); show3(v); };
+  $("#rc").onclick = async () => { if (!Photo.net) return need(); const v = $("#vid3"); if (!v.videoWidth) { if (!(await start(v, $("#cam3")))) return; return $("#v3").innerHTML = `<div class="say"><b>칸 맞추기</b> 네모 세 개를 끌어 칸에 맞춘 뒤 '카메라로 읽기'를 다시 누르세요.</div>`; } show3(Object.fromEntries(["A", "B", "C"].map(k => [k, readPic(cut(v, $("#roi" + k), $("#cam3")))]))); };
+  grid(); ready(); showT();
+};
+const stopCam = () => { Photo.cam?.getTracks().forEach(t => t.stop()); Photo.cam = null; };
+
+const STAGE = ["알아듣기", "보기", "다가가기", "물기", "옮기기", "놓기"];
+V.record = m => {
+  m.innerHTML = head("기록 연습실", "시도를 하나도 지우지 않고 적습니다. 성공률은 횟수에 따른 범위와 함께 봅니다.") + `<div class="two"><section><h2>한 번 적기</h2><div class="row"><label>방식이나 패드 이름<input id="tl" list="tls" value="${esc(S.tl || "기준 패드")}"><datalist id="tls"><option>기준 패드<option>새 패드<option>손으로<option>자동 동작<option>말로</datalist></label><label>어디서<select id="tw"><option>실물</option><option>화면</option></select></label><label>시간(초)<input id="tt" type="number" min="0" step="0.1"></label></div>
+  <div class="row"><button class="go" id="ok">성공</button></div><p style="margin:0">실패했다면 멈춘 단계를 누르세요.</p><div class="row">${STAGE.map(s => `<button data-f="${s}">${s}</button>`).join("")}</div><label>메모<input id="tn" placeholder="미끄러진 거리, 사람이 손댄 일"></label><div id="tb" class="scroll"></div><div class="row"><button id="tcsv">표로 저장</button><button id="tun">마지막 줄 취소</button><button id="tclr">모두 비우기</button></div></section>
+  <section><h2>모아 보기</h2><div id="sum"></div><h2>성공률 범위 계산</h2><div class="row"><label>성공<input id="k" type="number" min="0" value="7"></label><label>전체<input id="n" type="number" min="1" value="10"></label></div><div id="wl"></div><h2>전후 견주기</h2><div class="row"><label>기준 성공<input id="a" type="number" min="0" value="1"></label><label>기준 전체<input id="an" type="number" min="1" value="3"></label><label>새것 성공<input id="b" type="number" min="0" value="2"></label><label>새것 전체<input id="bn" type="number" min="1" value="3"></label></div><div id="fs"></div></section></div>`;
+  const rng = (k, n, c = "--key") => { const w = Core.wilson(k, n); return `<span><i style="left:${w[0] * 100}%;width:${(w[1] - w[0]) * 100}%;background:var(${c});opacity:.45"></i><i style="left:calc(${k / n * 100}% - 2px);width:4px;background:var(--ink)"></i></span>`; };
+  const draw = () => {
+    const T = S.trials; $("#tb").innerHTML = T.length ? `<table><tr><th>번호</th><th>이름</th><th>어디서</th><th>결과</th><th>시간</th><th>메모</th></tr>${T.slice(-15).map((t, i) => `<tr><td>${Math.max(0, T.length - 15) + i + 1}</td><td>${esc(t.l)}</td><td>${esc(t.w)}</td><td>${t.f ? "실패: " + esc(t.f) : "성공"}</td><td>${esc(t.t)}</td><td>${esc(t.n)}</td></tr>`).join("")}</table>` : `<p class="dim">아직 기록이 없어요. 첫 시도를 적어 보세요.</p>`;
+    const g = {}; T.forEach(t => { const k = `${t.l} (${t.w})`; (g[k] ||= []).push(t); }); const f = STAGE.map(s => [s, T.filter(t => t.f === s).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+    $("#sum").innerHTML = T.length ? Object.entries(g).map(([k, v]) => { const s = v.filter(t => !t.f).length, tm = v.map(t => +t.t).filter(x => x > 0), w = Core.wilson(s, v.length); return `<div class="bar" style="grid-template-columns:140px 1fr 70px">${esc(k)}${rng(s, v.length)}<b>${s}/${v.length}</b></div><small>95% 범위 ${pct(w[0])}~${pct(w[1])}${tm.length ? ` · 평균 ${(tm.reduce((a, b) => a + b) / tm.length).toFixed(1)}초` : ""}</small>`; }).join("") + (f.length ? `<h3>많이 실패한 단계부터</h3>${f.map(([s, n]) => `<div class="bar">${s}<span><i style="width:${n / f[0][1] * 100}%;background:var(--hot)"></i></span>${n}번</div>`).join("")}` : "") : `<p class="dim">기록이 쌓이면 이름별 성공률과 실패 단계가 나옵니다.</p>`;
+  };
+  const add = f => { S.tl = $("#tl").value.trim() || "이름 없음"; S.trials.push({ l: S.tl, w: $("#tw").value, f, t: $("#tt").value, n: $("#tn").value }); $("#tt").value = $("#tn").value = ""; keep(); draw(); };
+  $("#ok").onclick = () => add(""); $$("[data-f]").forEach(b => b.onclick = () => add(b.dataset.f)); $("#tun").onclick = () => { S.trials.pop(); keep(); draw(); };
+  $("#tclr").onclick = () => { note("기록을 비울까요?", `<p>적은 시도가 모두 사라집니다. 먼저 표로 저장하세요.</p><div class="row"><button class="stop" id="tc2">비우기</button></div>`); $("#tc2").onclick = () => { S.trials = []; keep(); $("#dlg").close(); draw(); }; };
+  $("#tcsv").onclick = () => { const q = v => `"${String(v ?? "").replaceAll('"', '""').replace(/^[=+\-@]/, "'$&")}"`; save("시험기록.csv", [["번호", "이름", "어디서", "성공", "멈춘 단계", "시간", "메모"], ...S.trials.map((t, i) => [i + 1, t.l, t.w, t.f ? 0 : 1, t.f, t.t, t.n])].map(r => r.map(q).join(",")).join("\n"), "text/csv"); };
+  const int = id => Math.round(+$(id).value), calc = () => { const k = int("#k"), n = int("#n"); $("#wl").innerHTML = n > 0 && k >= 0 && k <= n ? `<div class="bar">${k}/${n}${rng(k, n)}${pct(k / n)}</div><p>진짜 성공률은 <b>${pct(Core.wilson(k, n)[0])}~${pct(Core.wilson(k, n)[1])}</b> 사이로 봅니다(95%).</p>` : `<p class="bad">성공은 전체보다 클 수 없어요.</p>`; const [a, an, b, bn] = ["#a", "#an", "#b", "#bn"].map(int); if (!(an > 0 && bn > 0 && a >= 0 && b >= 0 && a <= an && b <= bn && an + bn <= 2000)) return $("#fs").innerHTML = `<p class="bad">숫자를 다시 확인하세요.</p>`; const p = Core.fisher(a, an - a, b, bn - b); $("#fs").innerHTML = `<div class="bar">기준 ${a}/${an}${rng(a, an, "--hot")}${pct(a / an)}</div><div class="bar">새것 ${b}/${bn}${rng(b, bn)}${pct(b / bn)}</div><p>p = <b>${p.toFixed(3)}</b>. ${p < .05 ? "두 패드가 같다면 이만큼 차이 나는 일이 드뭅니다. 조건이 같았는지 확인하고 말하세요." : "이 횟수로는 우연과 구별하기 어렵습니다. '효과가 없다'가 아니라 '아직 알 수 없다'입니다."}</p>`; };
+  ["#k", "#n", "#a", "#an", "#b", "#bn"].forEach(i => $(i).oninput = calc); draw(); calc();
+};
+
+V.pad = m => {
+  const P = S.pad ||= { kind: "v", post: 22, thick: 6, depth: 2, angle: 90 };
+  m.innerHTML = head("패드 연습실", "집게 패드를 옆에서 본 그림입니다. 깊이와 각을 바꿔 기둥이 면에 닿는지 확인합니다.") + `<div class="two"><div class="pic" id="pv"></div><div><div class="row"><label>닿는 면<select id="pk"><option value="flat">평면 (기준)</option><option value="v">V홈</option></select></label><label>기둥 지름 (mm)<input id="pp" type="number" min="5" max="40" step="0.5"></label><label>패드 두께 (mm)<input id="pt" type="number" min="3" max="12" step="0.5"></label></div><div id="vg"><label>홈 깊이: <b id="od"></b>mm<input id="pd" type="range" min="0.5" max="5" step="0.5"></label><label>벌어진 각: <b id="oa"></b>°<input id="pa" type="range" min="60" max="170" step="5"></label></div><div id="pr"></div><p class="dim">구멍 사이 24mm, 패드 40×20mm는 예시값입니다. 우리 집게를 재서 맞추세요. 맞는 STL은 드라이브의 '04 코드와 3D파일'에 있고, 다른 치수는 심화 5 노트북으로 만듭니다.</p></div></div>`;
+  const draw = () => {
+    const q = Core.pad({ thick: P.thick, depth: P.depth, angle: P.angle, post: P.post }), R = P.post / 2, h = P.angle / 2 * Math.PI / 180, w = q.top / 2, v = P.kind === "v", cy = !v ? R : q.two ? R / Math.sin(h) - P.depth : Math.sqrt(Math.max(0, R * R - w * w)), tx = v ? (q.two ? q.touch / 2 : w) : 0, ty = v && q.two ? cy - R * Math.sin(h) : 0;
+    const fit = !v || q.top < 40; $("#pv").innerHTML = `<svg viewBox="-26 -${P.post + 8} 52 ${P.post + P.thick + 14}" role="img" aria-label="패드와 기둥의 단면"><path d="M-20 0${v && fit ? `L${-w} 0L0 ${P.depth}L${w} 0` : ""}L20 0V${P.thick}H-20Z" fill="var(--key)"/><circle cx="0" cy="${-cy}" r="${R}" fill="none" stroke="var(--hot)" stroke-width=".9"/>${(tx ? [-tx, tx] : [0]).map(x => `<circle cx="${x}" cy="${-ty}" r="1" fill="var(--ink)"/>`).join("")}<text x="0" y="${-cy + 1}" font-size="3" text-anchor="middle" fill="var(--ink)">도형 기둥</text></svg>`;
+    const ok = v ? q.two && q.min >= 3 && fit : true; $("#pr").innerHTML = `<div class="say ${ok ? "" : "bad"}"><b>${!v ? "선 하나로 닿음" : !fit ? "홈이 패드보다 넓음" : !q.two ? "모서리에 걸림" : q.min < 3 ? "너무 얇음" : "면에 닿음"}</b> ${!v ? "평평한 면은 둥근 기둥과 한 줄로만 닿습니다. 좌우로 구르기 쉽습니다." : !q.two ? "홈이 좁아 기둥이 홈 안쪽 면까지 들어가지 못합니다. 각을 넓히거나 깊이를 늘려 보세요." : q.min < 3 ? "가장 얇은 곳을 3mm 이상 남기세요." : "기둥이 두 줄로 닿아 저절로 가운데로 옵니다."}</div>${v ? `<table><tr><th>홈 폭</th><td>${q.top.toFixed(1)}mm</td></tr><tr><th>닿는 두 줄 사이</th><td>${(2 * tx).toFixed(1)}mm</td></tr><tr><th>가장 얇은 곳</th><td>${q.min.toFixed(1)}mm</td></tr></table>` : ""}`; $("#vg").hidden = !v; $("#od").textContent = P.depth; $("#oa").textContent = P.angle; keep();
+  };
+  for (const [i, k] of [["#pk", "kind"], ["#pp", "post"], ["#pt", "thick"], ["#pd", "depth"], ["#pa", "angle"]]) { $(i).value = P[k]; $(i).oninput = e => { const v = k === "kind" ? e.target.value : +e.target.value; if (k !== "kind" && !(v > 0)) return; P[k] = v; draw(); }; } draw();
+};
+
+V.board = m => {
+  const c = cal(), has = "serial" in navigator;
+  m.innerHTML = head("보드 연습실", "robot_arm_d4d7.ino를 올린 아두이노 UNO를 USB로 연결합니다. 컴퓨터의 크롬이나 엣지에서만 됩니다.") + `<div class="say bad"><b>먼저</b> 안전선 밖에 서고, 한 사람은 멀티탭 스위치를 잡습니다. 화면의 멈춤은 비상 정지가 아닙니다. 위험하면 멀티탭을 끄세요.</div>${has ? "" : `<div class="say bad"><b>이 브라우저는 USB 연결이 안 돼요</b> 내려받은 HTML 파일을 컴퓨터의 크롬이나 엣지로 여세요.</div>`}
+  <div class="two"><section><div class="row"><button class="go" id="con" ${has ? "" : "disabled"}>${Board.ready ? "연결 끊기" : "보드 연결"}</button><button id="son" ${Board.ready && !Board.on ? "" : "disabled"}>서보 켜기</button><button id="sof" ${Board.on ? "" : "disabled"}>서보 끄기</button><button class="stop" id="stp">멈춤</button></div>${MSG}<div class="pic" id="side"></div><h3>주고받은 말</h3><pre id="blog" style="height:170px;overflow:auto;background:var(--soft);border-radius:10px;padding:10px;margin:0">${esc(Board.log.join("\n"))}</pre><div class="row"><input id="raw" placeholder="직접 보내기: ?" style="flex:1" aria-label="직접 보낼 말"><button id="snd" ${Board.ready ? "" : "disabled"}>보내기</button></div></section>
+  <section><h3>관절 하나씩</h3>${["1 몸", "2 어깨", "3 팔꿈치", "4 집게"].map((n, k) => `<div class="row"><b style="width:74px">${n}</b>${[-5, -1, 1, 5].map(d => `<button data-j="${k},${d}">${d > 0 ? "+" : ""}${d}</button>`).join("")}${k < 3 ? `<label class="ck" style="flex:0 0 auto"><input type="checkbox" id="fl${k}" ${c.flip[k] ? "checked" : ""}>거꾸로</label>` : ""}</div>`).join("")}<p class="dim">서보를 켜기 전에도 단추로 화면의 자세를 바꿀 수 있습니다. 켤 때는 실제 팔을 화면과 같은 자세로 두세요.</p>
+  <h3>0점 맞추기</h3><div class="row"><button id="zero">기준 자세 (위팔 90°, 아래팔 30° 아래)</button><button id="hom">기다리는 자세</button></div><div class="row">${["몸", "어깨", "팔꿈치"].map((n, k) => `<label>${n} 0점(°)<input id="tr${k}" type="number" min="-15" max="15" step="1" value="${c.trim[k]}"></label>`).join("")}</div>
+  <h3>집게</h3><div class="row"><label>벌린 각도<input id="op" type="number" min="70" max="130" value="${c.open}"></label><label>무는 각도<input id="hd" type="number" min="55" max="120" value="${c.hold}"></label></div>
+  <h3>칸마다 맞추기</h3><div class="scroll"><table><tr><th>칸</th><th>좌우(°)</th><th>앞뒤(mm)</th><th>높이(mm)</th><th></th></tr>${["A", "B", "C", "보관함"].map(k => `<tr><th>${k}</th>${["turn", "far", "up"].map(f => `<td><input type="number" step="${f === "turn" ? .5 : 1}" data-a="${k},${f}" aria-label="${k} ${f === "turn" ? "좌우" : f === "far" ? "앞뒤" : "높이"}" value="${c.adj[k]?.[f] || 0}"></td>`).join("")}<td><button data-s="${k}">위로 → 집는 높이</button></td></tr>`).join("")}</table></div>
+  <h3>자동 동작</h3><div class="row">${["A", "B", "C"].map(k => `<button class="go" data-c="${k}">${k}칸 → 보관함</button>`).join("")}</div><div class="row"><button id="csave">맞춘 값 저장</button><label class="btn">불러오기<input type="file" id="cload" accept=".json" hidden></label><button id="c0">처음 값으로</button></div></section></div>`;
+  const paint = Arm.paint = () => { if ($("#side") && $("#blog")) $("#side").innerHTML = sideView(Arm.j, Arm.wide); }, redo = () => location.hash === "#board" && V.board(m);
+  $("#con").onclick = async () => { if (Board.ready) { if (Board.on) { Arm.stop(); await Board.ask("OFF", /^OK OFF/); } await Board.close(); return redo(); } try { say("포트를 고르세요."); await Board.open(); redo(); say("연결했어요. 서보 전원을 켜고 '서보 켜기'를 누르세요."); } catch (e) { redo(); say(e.name === "NotFoundError" ? "포트를 고르지 않았어요." : e.name === "NetworkError" || e.name === "InvalidStateError" ? "다른 프로그램이 포트를 쓰고 있어요. 아두이노 시리얼 모니터를 닫으세요." : e.message, true); } };
+  $("#son").onclick = () => { note("서보를 켤까요?", `<p>실제 팔을 화면과 같은 자세로 두었나요? 팔 둘레에 손이 없고, 스위치 담당이 준비됐나요?</p><div class="row"><button class="go" id="son2">손을 뗐어요. 켜기</button></div>`); $("#son2").onclick = async () => { $("#dlg").close(); const a = await Board.ask("ON " + Board.real(Arm.s).join(" "), /^(OK ON|ERR)/); Board.on = a === "OK ON"; redo(); say(Board.on ? "서보가 켜졌어요. 관절을 하나씩 조금만 움직여 보세요." : "켜지 못했어요: " + (a || "답이 없어요"), !Board.on); }; };
+  $("#sof").onclick = () => { note("서보를 끌까요?", `<p>팔이 내려앉습니다. 한 손으로 위팔을 받치세요.</p><div class="row"><button class="stop" id="sof2">받쳤어요. 끄기</button></div>`); $("#sof2").onclick = async () => { $("#dlg").close(); Arm.halt = true; await Board.ask("OFF", /^OK OFF/); Board.on = false; redo(); }; };
+  $("#stp").onclick = () => Arm.stop(); $("#snd").onclick = () => { const t = $("#raw").value.trim(); if (t) Board.send(t); }; const go = (n, s) => Arm.run([[n, s]]);
+  $$("[data-j]").forEach(b => b.onclick = () => { const [k, d] = b.dataset.j.split(",").map(Number), s = [...Arm.s]; s[k] += d; if (s[3] < 60 || s[3] > 120) return say("집게는 60~120° 사이에서 움직여요.", true); go(`${["몸", "어깨", "팔꿈치", "집게"][k]} ${d > 0 ? "+" : ""}${d}°`, s); });
+  [0, 1, 2].forEach(k => { $("#fl" + k).onchange = e => { if (Board.on) { e.target.checked = c.flip[k]; return say("서보를 끈 다음 바꾸세요. 켜진 채로 바꾸면 반대쪽으로 크게 움직입니다.", true); } c.flip[k] = e.target.checked; keep(); }; $("#tr" + k).onchange = e => { c.trim[k] = Math.max(-15, Math.min(15, Math.round(+e.target.value || 0))); e.target.value = c.trim[k]; keep(); if (Board.on) go("0점 확인", [...Arm.s]); }; });
+  $("#zero").onclick = () => go("기준 자세", [90, 90, 105, Arm.s[3]]); $("#hom").onclick = () => go("기다리는 자세", [...Core.toServo(Core.HOME), Arm.s[3]]);
+  $("#op").onchange = e => { c.open = Math.max(70, Math.min(120, +e.target.value || 120)); e.target.value = c.open; keep(); go("벌리기", [...Arm.s.slice(0, 3), c.open]); }; $("#hd").onchange = e => { c.hold = Math.max(60, Math.min(119, +e.target.value || 84)); e.target.value = c.hold; keep(); go("물기", [...Arm.s.slice(0, 3), c.hold]); };
+  $$("[data-a]").forEach(i => i.onchange = () => { const [k, f] = i.dataset.a.split(","), w = f === "turn" ? 5 : 20; (c.adj[k] ||= {})[f] = Math.max(-w, Math.min(w, +i.value || 0)); i.value = c.adj[k][f]; keep(); });
+  $$("[data-s]").forEach(b => b.onclick = () => { const k = b.dataset.s, L = k === "보관함" ? Core.carry("B", k, c) : Core.carry(k, "보관함", c), i = k === "보관함" ? 4 : 0; Arm.run([[`${k} 위로`, [...L[i][1].slice(0, 3), c.open]], ["집는 높이로", [...L[k === "보관함" ? 5 : 1][1].slice(0, 3), c.open]]]); });
+  $$("[data-c]").forEach(b => b.onclick = async () => { if (await Arm.run(Core.carry(b.dataset.c, "보관함", c))) say(Board.on ? "끝났어요. 결과를 눈으로 보고 기록하세요." : "화면에서 끝났어요."); });
+  $("#csave").onclick = () => save("맞춘값.json", JSON.stringify(c), "application/json"); $("#c0").onclick = () => { if (Board.on) return say("서보를 끈 다음 바꾸세요.", true); S.cal = null; cal(); keep(); redo(); };
+  $("#cload").onchange = async e => { if (Board.on) return say("서보를 끈 다음 불러오세요.", true); try { const d = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(d.trim) || d.trim.length !== 3 || !d.trim.every(v => Math.abs(v) <= 15) || !Array.isArray(d.flip)) throw 0; S.cal = { ...CAL0, ...d }; keep(); redo(); } catch { say("맞춘 값 파일이 아니에요.", true); } }; paint();
+};
+
+V.make = m => {
+  const T = (h, r) => `<div class="scroll"><table><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>${r.map(x => `<tr>${x.map(y => `<td>${y}</td>`).join("")}</tr>`).join("")}</table></div>`, wire = (x1, y1, x2, y2, c, mx = (x1 + x2) / 2) => `<path d="M${x1} ${y1}H${mx}V${y2}H${x2}" fill="none" stroke="${c}" stroke-width="4"/>`;
+  m.innerHTML = head("로봇팔 만들기", "수업 전에 선생님이 한 대를 먼저 완성합니다. 출력을 빼고 6~7시간을 잡으세요. 모양 파일은 EEZYbotARM Mk2(만든 사람 daGHIZmo, CC BY-NC) 원작을 씁니다.") + `
+  <h2>1. 준비</h2>${T(["부품", "고를 때 볼 것", "수량"], BUY)}<p><a href="https://www.thingiverse.com/thing:1454048">EEZYbotARM Mk2 원작 STL (Thingiverse 1454048)</a></p>
+  <h2>2. 선 연결</h2><div class="pic" style="padding:8px"><svg viewBox="0 0 760 360" role="img" aria-label="배선도: 어댑터 플러스는 서보 빨강 네 개, 마이너스는 서보 갈색 네 개와 아두이노 GND, 주황은 D4부터 D7"><g font-size="16" fill="var(--ink)">${[0, 1, 2, 3].map(i => { const y = 50 + i * 78; return wire(190, 110, 420, y - 12, "#d33", 300) + wire(190, 210, 420, y + 4, "#7a4a22", 335) + wire(540, y + 10, 620, 92 + i * 42, "#e8862a", [600, 580, 564, 590][i]); }).join("")}<path d="M190 210H250V345H690V288" fill="none" stroke="#7a4a22" stroke-width="4"/>
+  <rect x="10" y="80" width="180" height="160" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="28" y="116" font-weight="800">＋ 빨강</text><text x="28" y="166">DC 5V 10A 어댑터</text><text x="28" y="216" font-weight="800">− 갈색</text>${["1 몸", "2 어깨", "3 팔꿈치", "4 집게"].map((n, i) => `<rect x="420" y="${20 + i * 78}" width="120" height="58" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="480" y="${55 + i * 78}" text-anchor="middle" font-weight="700">${n}</text>`).join("")}<rect x="620" y="60" width="130" height="228" rx="10" fill="var(--key)"/><g fill="var(--on)">${["D4", "D5", "D6", "D7"].map((n, i) => `<text x="630" y="${98 + i * 42}" font-weight="800">${n}</text>`).join("")}<text x="690" y="276" text-anchor="middle" font-weight="800">GND</text></g></g></svg></div>
+  <ul><li>빨강 네 개는 어댑터 ＋에만. <b>아두이노 5V 핀에는 절대 잇지 않습니다.</b></li><li>갈색 네 개, 어댑터 −, 아두이노 GND는 모두 하나로 잇습니다.</li><li>주황은 1번 D4, 2번 D5, 3번 D6, 4번 D7.</li><li>고칠 때는 멀티탭과 USB를 둘 다 뽑습니다.</li></ul>
+  <h2>3. 만드는 순서</h2><ol class="steps">${MAKE.map(([a, b], i) => `<li><label class="${S.ck["m" + i] ? "done" : ""}"><input type="checkbox" id="mk${i}" ${S.ck["m" + i] ? "checked" : ""}><span><b>${i + 1}. ${a}</b>${b}</span></label></li>`).join("")}</ol>
+  <h2>4. 안 될 때</h2>${T(["증상", "먼저 볼 것", "고치는 법"], FIX)}<div class="say bad"><b>비상 순서</b> 멈춤 → 멀티탭 끄기 → 물러서기 → 알리기. 타는 냄새, 연기, 계속되는 윙윙 소리, 만지기 어려울 만큼 뜨거운 서보는 바로 이 순서를 따릅니다.</div>`;
+  MAKE.forEach((_, i) => $("#mk" + i).onchange = e => { S.ck["m" + i] = e.target.checked; e.target.parentNode.classList.toggle("done", e.target.checked); keep(); });
+};
+const BUY = [["큰 서보 MG996R", "180도형. 360도 연속 회전형은 안 됨", 3], ["작은 서보 SG90", "180도형, 집게용", 1], ["아두이노 UNO R3(호환)", "R4, 메가, 레오나르도는 안 됨", 1], ["DC 5V 10A 어댑터", "밀폐형, KC 인증", 1], ["레버 커넥터 5구", "＋ 1개, − 2개", "3 이상"], ["서보 연장선 30cm", "굵은 선(22AWG)", 4], ["점퍼선", "수-수, 암-수", "1묶음"], ["스위치 멀티탭", "서보 전원을 한 번에 끄는 용도", 1], ["USB 웹캠과 자바라 거치대", "720p 이상, 작업판 위 32cm에 고정", 1], ["볼트·너트", "M6×25 1개, M4 전산볼트와 볼트, M3 세트(10·20mm), 잠금너트, 와셔", "1세트"], ["606ZZ 베어링 / 6mm 쇠구슬", "몸통 회전부", "1 / 25"], ["PLA 필라멘트 1kg", "로봇팔과 작업대", 1], ["작업판 360×210×5mm", "합판이나 아크릴. 도면은 DXF 파일", 1], ["공구", "육각 렌치, 작은 드라이버, 니퍼, 와이어 스트리퍼, 캘리퍼스, 저울, 멀티미터", "1벌"]];
+const MAKE = [["로봇팔 부품 뽑기", "원작 STL을 100% 크기로. 층 0.2mm, 벽 3겹, 속 20~30%. 받침은 horarm만 켭니다. 2~4개씩 나눠 뽑습니다."], ["작업대 부품 뽑기", "도형_받침기둥 3개, 모양판 3종, 보관함 1개, 작업판_다리 4개. 모양판은 기둥 위 꼭지에 붙입니다."], ["서보 번호와 각도", "1~4번 스티커를 붙입니다. servo_angle_set.ino를 올리고 하나씩 D4에 이어 1·2·3번은 90, 4번은 120을 보냅니다."], ["몸통", "밑받침에 1번 서보, 606ZZ 베어링, 쇠구슬 25개, 구동판과 톱니를 넣고 M6 볼트로 덮습니다. 끝까지 조였다가 조금 풉니다."], ["위팔과 팔꿈치", "2·3번 서보를 단 다음 위팔은 똑바로, 미는 짧은 팔은 45°쯤 기울여 끼웁니다. 톱니 반 칸(약 7°) 차이는 정상입니다."], ["나란한 막대", "곧은 막대, 굽은 막대, 긴 막대를 잇습니다. 팔을 움직여도 앞쪽 이음쇠가 수평이면 맞습니다."], ["집게", "손가락을 활짝 벌린 상태로 120°에 맞춘 4번 서보를 끼웁니다. 벌린 안쪽 폭이 40mm보다 좁으면 도형을 줄여 뽑습니다."], ["배선", "위 그림대로 잇고, 한 가닥씩 당겨 봅니다. 전원을 켜기 전에 멀티미터로 ＋와 −의 합선, 어댑터 전압(5V 안팎)을 확인합니다."], ["프로그램 올리기", "아두이노 IDE에서 robot_arm_d4d7.ino를 올립니다. 서보 전원은 끈 채로 합니다."], ["처음 켜기", "팔 둘레를 비우고 '보드 연습실'에서 연결한 다음 멀티탭, '서보 켜기' 순서로 켭니다. 5분 뒤 서보가 뜨겁지 않은지 봅니다."], ["방향", "관절을 1번부터 하나씩 움직여 화면과 반대인 관절만 '거꾸로'를 켭니다."], ["0점", "'기준 자세'로 보내고 위팔 90°, 아래팔 30° 아래가 되게 0점 값을 넣습니다."], ["작업판", "다리 네 개를 붙여 윗면을 60mm로 맞추고, 자리 종이(A4, 배율 100%)를 붙입니다. 종이의 로봇 쪽 변에서 몸통 중심까지 170mm."], ["칸 맞추기", "'칸마다 맞추기'로 A·B·C·보관함에 가 보고 어긋난 만큼 좌우, 앞뒤, 높이를 고칩니다."], ["집는 힘", "도형이 안 빠질 만큼만 오므립니다. 서보가 계속 윙윙거리면 2~3° 벌립니다."], ["카메라", "작업판 위 32cm에서 똑바로 아래를 보게 달고 거치대 발 자리를 테이프로 표시합니다."], ["마지막 시험", "'B칸 → 보관함'을 10번 하고 기록 연습실에 적습니다. 맞춘 값은 파일로 저장합니다."]];
+const FIX = [["전혀 안 움직인다", "멀티탭, 어댑터, 공통 GND", "전원 → GND → 주황 선 순서로 확인"], ["모두 덜덜 떤다", "GND 빠짐, 전원 부족", "GND를 다시 잇고 5V 10A인지 확인"], ["움직일 때 아두이노가 꺼진다", "서보가 USB 전기를 씀", "서보 빨강은 어댑터에만"], ["한 관절만 거꾸로", "서보가 반대로 달림", "서보를 끄고 '거꾸로' 켜기"], ["엉뚱한 관절이 움직인다", "D4~D7 순서", "주황 선을 번호대로"], ["윙윙거리고 뜨겁다", "무리하게 밀고 있음", "바로 끄고 범위와 뻑뻑함 확인"], ["늘 같은 쪽으로 빗나간다", "0점, 작업판 170mm", "다시 재고 그 칸만 맞추기"], ["집었다가 떨어뜨린다", "무는 각도, 닿는 면", "2~3° 더 오므리기, 안 되면 패드 고치기"], ["보드가 ERR LIMIT", "보낼 수 있는 각도를 벗어남", "0점과 '거꾸로' 값을 확인"], ["움직이다 저절로 멈춘다", "화면이 멎었거나 탭이 가려짐", "연습실 탭을 앞에 두고 다시 시작"]];
+
+function route() {
+  const h = location.hash.slice(1) || "home", m = $("#main"), n = /^lesson-(\d+)$/.exec(h);
+  if (h !== "photo") stopCam(); if (Arm.busy) Arm.stop(); Arm.paint = () => {};
+  $$(".top a").forEach(a => a.classList.toggle("on", a.hash === "#" + h || (n && a.hash === "#home")));
+  n ? V.lesson(m, +n[1]) : (V[h] || V.home)(m); if (route.h !== h) scrollTo(0, 0); route.h = h;
+}
+addEventListener("hashchange", route); route();
+</script></body></html>
